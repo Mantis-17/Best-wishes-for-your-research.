@@ -900,7 +900,7 @@ function renderDay(){
   const isBd=sel.slice(5)===BDAY;
   $('dHol').hidden=!ho&&!isBd;
   $('dHol').innerHTML=isBd?`<svg viewBox="0 0 24 24" aria-hidden="true">${HICON.cake}</svg><div><b>生日快樂！</b><span>今天是妳的日子</span></div><button id="bdOpen" type="button">打開生日驚喜</button>`:ho?`${hx?`<svg viewBox="0 0 24 24" aria-hidden="true">${HICON[hx[0]]}</svg>`:''}<div><b>${ho[1]}</b><span>${hx?hx[1].replace('，','，<br>'):'放假'}</span></div>`:'';
-  $('quote').innerHTML=quoteHTML(sel);
+  {const q=$('quote');if(q.dataset.d!==sel){q.classList.remove('flip');q.dataset.d=sel}q.innerHTML=quoteHTML(sel)}
   const evs=onDay(sel),isT=sel===todayS();
   const tds=todoList().filter(t=>t.date===sel).sort((a,b)=>(a.done-b.done)||(a.time||'99').localeCompare(b.time||'99'));
   const both=evs.length&&tds.length;
