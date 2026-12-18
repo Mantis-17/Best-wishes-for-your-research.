@@ -237,7 +237,10 @@ main{max-width:1240px;margin:0 auto;padding:0 max(12px,env(safe-area-inset-right
 .soft .mb span{background:color-mix(in srgb,var(--mc) 22%,var(--card))}
 .mb.pop{animation:pop .22s ease-out}
 .mbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:4px 0 10px}
-.mbar>b{flex-basis:100%;font-size:14px;color:var(--soft);font-weight:600}
+.mbar>b{flex-basis:100%;font-size:14px;color:var(--soft);font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mtrow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mreset{border:1px solid var(--line);background:var(--card);color:var(--soft);font-size:13px;font-weight:600;border-radius:14px;min-height:30px;padding:0 12px;white-space:nowrap}
+.mreset.arm{border-color:var(--hol);color:var(--hol)}
 .mb.sm{flex:1;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:4px;padding:6px 4px;border-radius:14px;font-size:15px;min-height:44px}
 .mb.sm svg{width:26px;height:26px;stroke-width:3}
 .mb.sm span{padding:0 6px;min-width:1.8em;font-size:13px}
@@ -283,7 +286,7 @@ main{max-width:1240px;margin:0 auto;padding:0 max(12px,env(safe-area-inset-right
 <section id="moodView" hidden>
   <div class="mcard">
     <h2>今天心情如何？</h2>
-    <p class="sub" id="mToday"></p>
+    <p class="sub mtrow"><span id="mToday"></span><button class="mreset" type="button">歸零</button></p>
     <div class="moods">
       <button class="mb" data-m="h" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20"/><path d="M16 20v1M32 20v1M15 28c4 7 14 7 18 0"/></svg>開心<span data-c="h">0</span></button>
       <button class="mb" data-m="s" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20"/><path d="M15 19l4 2M33 19l-4 2M17 34c4-5 10-5 14 0M33 25c-2 3-2 5 0 6 2-1 2-3 0-6z"/></svg>難過<span data-c="s">0</span></button>
@@ -301,7 +304,7 @@ main{max-width:1240px;margin:0 auto;padding:0 max(12px,env(safe-area-inset-right
   </div>
   <div class="mcard">
     <h2>心情日記</h2>
-    <p class="sub">想靠北、想抒發都寫在這裡，只存在你自己的帳號裡。</p>
+    <p class="sub">想靠北、想抒發都寫在這裡，只存在這支手機裡。</p>
     <div class="dnav"><button id="dyPrev" type="button" aria-label="前一天">‹</button><b id="dyDate"></b><button id="dyNext" type="button" aria-label="後一天">›</button></div>
     <textarea id="dyText" maxlength="5000" placeholder="今天發生了什麼？老師又說了什麼？老鼠又不聽話了嗎？" aria-label="日記內容"></textarea>
     <div class="dyfoot"><p id="dyState"></p><button id="dyToday" type="button" hidden>回到今天</button></div>
@@ -427,11 +430,37 @@ main{max-width:1240px;margin:0 auto;padding:0 max(12px,env(safe-area-inset-right
 .accrow label{display:flex;align-items:center;gap:10px;font-weight:600}
 .accrow input[type=color]{width:48px;height:40px;border:1px solid var(--line);border-radius:10px;padding:2px;background:var(--card)}
 .accrow button{border:0;background:transparent;color:var(--soft);text-decoration:underline;min-height:40px}
+#tourOpen{display:block;margin:10px auto 0;border:0;background:transparent;color:var(--soft);text-decoration:underline;min-height:40px;font-size:15px}
+#tour{position:fixed;inset:0;z-index:45;background:rgb(0 0 0/.4);display:grid;place-items:center;padding:20px}
+.tcard{background:var(--card);color:var(--ink);width:100%;max-width:380px;border-radius:24px;padding:16px 20px 20px;text-align:center;box-shadow:0 12px 40px rgb(0 0 0/.2)}
+.ttop{display:flex;justify-content:space-between;align-items:center;color:var(--soft);font-size:13px;font-weight:600}
+#tourSkip{border:0;background:transparent;color:var(--soft);min-height:36px;padding:0 4px;font-size:14px}
+.tico{width:84px;height:84px;margin:6px auto 12px;border-radius:42px;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 14%,var(--card))}
+.tico svg{width:46px;height:46px;fill:none;stroke:var(--acc);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.tcard h2{margin:0 0 8px;font-size:21px}
+.tcard p{margin:0;color:var(--soft);font-size:15.5px;line-height:1.65;min-height:5em;text-align:start}
+.tdots{display:flex;justify-content:center;gap:6px;margin:14px 0}
+.tdots i{width:7px;height:7px;border-radius:4px;background:var(--line);transition:width .2s}
+.tdots i.on{width:20px;background:var(--acc)}
+.tbtns{display:grid;grid-template-columns:1fr 1.4fr;gap:10px}
+.tbtns button{height:48px;border-radius:14px;font-weight:800;font-size:16px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#tourNext{border:0;background:var(--acc);color:#fff}
+#tourPrev:disabled{opacity:.4}
 #thDone{width:100%;margin-top:18px;height:48px;border-radius:14px;border:0;background:var(--acc);color:#fff;font-weight:800}
 </style>
 <div id="bday" hidden role="dialog" aria-modal="true" aria-label="生日驚喜">
   <div id="bdConfetti" aria-hidden="true"></div>
   <div class="bdbox"><button id="bdClose" type="button" aria-label="關閉">×</button><div id="bdStage"></div></div>
+</div>
+<div id="tour" hidden role="dialog" aria-modal="true" aria-labelledby="tourT">
+  <div class="tcard">
+    <div class="ttop"><small id="tourN"></small><button id="tourSkip" type="button">略過</button></div>
+    <div class="tico"><svg viewBox="0 0 48 48" aria-hidden="true" id="tourI"></svg></div>
+    <h2 id="tourT"></h2>
+    <p id="tourX"></p>
+    <div class="tdots" id="tourD" aria-hidden="true"></div>
+    <div class="tbtns"><button id="tourPrev" type="button">上一步</button><button id="tourNext" type="button">下一步</button></div>
+  </div>
 </div>
 <div id="thVeil" hidden>
   <div id="thSheet" role="dialog" aria-modal="true" aria-labelledby="thTitle">
@@ -440,6 +469,7 @@ main{max-width:1240px;margin:0 auto;padding:0 max(12px,env(safe-area-inset-right
     <div class="thgrid" id="thGrid"></div>
     <div class="accrow"><label>強調色<input id="accPick" type="color"></label><button id="accReset" type="button">用主題原本的強調色</button></div>
     <button id="thDone" type="button">完成</button>
+    <button id="tourOpen" type="button">看使用說明</button>
   </div>
 </div>
 <script>
@@ -752,7 +782,7 @@ function tapMood(m,btn){
 }
 document.addEventListener('click',ev=>{const b=ev.target.closest('.mb');if(b)tapMood(b.dataset.m,b)});
 const MFACE={h:'<circle cx="24" cy="24" r="20"/><path d="M16 20v1M32 20v1M15 28c4 7 14 7 18 0"/>',s:'<circle cx="24" cy="24" r="20"/><path d="M15 19l4 2M33 19l-4 2M17 34c4-5 10-5 14 0M33 25c-2 3-2 5 0 6 2-1 2-3 0-6z"/>',a:'<circle cx="24" cy="24" r="20"/><path d="M14 17l7 4M34 17l-7 4M18 23v1M30 23v1M17 33h14"/>'};
-const moodBar=()=>'<div class="mbar"><b>今天心情如何？按幾下都可以</b>'+Object.keys(MD).map(m=>`<button class="mb sm" data-m="${m}" type="button"><svg viewBox="0 0 48 48" aria-hidden="true">${MFACE[m]}</svg>${MD[m].n}<span data-c="${m}">${moodOf(todayS())[m]|0}</span></button>`).join('')+'</div>';
+const moodBar=()=>'<div class="mbar"><b>今天心情如何？按幾下都可以<button class="mreset" type="button">歸零</button></b>'+Object.keys(MD).map(m=>`<button class="mb sm" data-m="${m}" type="button"><svg viewBox="0 0 48 48" aria-hidden="true">${MFACE[m]}</svg>${MD[m].n}<span data-c="${m}">${moodOf(todayS())[m]|0}</span></button>`).join('')+'</div>';
 function renderMoodCounts(){
   const c=moodOf(todayS());
   document.querySelectorAll('[data-c]').forEach(x=>x.textContent=c[x.dataset.c]|0);
@@ -1171,6 +1201,46 @@ function start(data){
   loadLocal();render();checkRemind();setInterval(checkRemind,30000);connect();autoBday();
   try{const t=lastBk(),today=todayS();if(hasData()&&(!t||Date.now()-t>14*864e5)&&localStorage.getItem('cal.bkNag')!==today){localStorage.setItem('cal.bkNag',today);setTimeout(()=>toast('已經兩週沒備份了，到「心情」頁最下面下載一份吧'),1500)}}catch(e){}
 }
+
+/* 心情歸零 */
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest('.mreset');if(!b)return;
+  const t=todayS(),c=moodOf(t);
+  if(!((c.h|0)+(c.s|0)+(c.a|0))){toast('今天還沒按過心情喔');return}
+  if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent='再按一次確認';clearTimeout(b._t);b._t=setTimeout(()=>{b.classList.remove('arm');b.textContent='歸零'},3000);return}
+  clearTimeout(b._t);
+  put('moods',{...c,h:0,s:0,a:0,updated:Date.now()});
+  document.querySelectorAll('.mreset').forEach(x=>{x.classList.remove('arm');x.textContent='歸零'});
+  renderMoodCounts();if(view==='mood')renderStats();
+  toast('今天的心情歸零了，重新開始');
+});
+/* 使用說明 */
+const TOUR=[
+["主題色","右上角的調色盤可以換主題色，有純白、霧藍、奶茶米白等淡色系，也能自己挑強調色。這份說明之後也能在那裡重看。",'<circle cx="24" cy="24" r="17"/><circle cx="17" cy="20" r="2.2"/><circle cx="24" cy="15" r="2.2"/><circle cx="31" cy="20" r="2.2"/><path d="M24 41c-2-4 0-8 5-8h5"/>'],
+["新增行程或待辦","點右下角的「＋」就能新增，記得選這筆是「行程」還是「待辦」。待辦做完了，在清單裡打勾就好。",'<rect x="8" y="10" width="32" height="30" rx="5"/><path d="M8 18h32M16 6v8M32 6v8M24 24v12M18 30h12"/>'],
+["加到 iPhone 行事曆","到「清單」頁點「加到 iPhone 行事曆」，行程和待辦會加進手機的行事曆，時間到手機會跳提醒。",'<path d="M14 34V22a10 10 0 0 1 20 0v12l3 4H11z"/><path d="M20 42a4 4 0 0 0 8 0"/>'],
+["語錄翻面","每天一句驗室語錄。點一下卡片會翻面，背面是當天的小溫暖。",'<rect x="7" y="12" width="22" height="28" rx="4"/><path d="M19 8h18a4 4 0 0 1 4 4v20M34 4l4 4-4 4"/>'],
+["心情按鈕與統計","今天下方有開心、難過、生氣三顆按鈕，按幾下都可以。按錯了就點「歸零」。到「心情」頁可以看每日、每週、每月的統計。",'<circle cx="24" cy="24" r="17"/><path d="M18 20v1M30 20v1M17 28c4 6 10 6 14 0"/>'],
+["心情日記","「心情」頁也能寫日記，想靠北、想抒發都可以，打完會自動存。",'<path d="M12 6h20l6 6v30H12z"/><path d="M18 18h14M18 25h14M18 32h8"/>'],
+["記得備份","資料只存在這支手機裡。到「心情」頁最下面點「下載備份檔」，偶爾存一次，換手機或不小心刪掉時才救得回來。",'<path d="M24 8v22M15 21l9 9 9-9M10 36v4h28v-4"/>'],
+];
+let tourI=0;
+function tourShow(){
+  const[t,x,ic]=TOUR[tourI];
+  $('tourN').textContent=`使用說明 ${tourI+1}/${TOUR.length}`;
+  $('tourT').textContent=t;$('tourX').textContent=x;$('tourI').innerHTML=ic;
+  $('tourD').innerHTML=TOUR.map((_,i)=>`<i${i===tourI?' class="on"':''}></i>`).join('');
+  $('tourPrev').disabled=tourI===0;
+  $('tourNext').textContent=tourI===TOUR.length-1?'開始使用':'下一步';
+}
+function tourOpen(){tourI=0;tourShow();$('tour').hidden=false;$('tourNext').focus()}
+function tourClose(){$('tour').hidden=true;try{localStorage.setItem('cal.tour','1')}catch(e){}}
+$('tourNext').addEventListener('click',()=>{if(tourI<TOUR.length-1){tourI++;tourShow()}else tourClose()});
+$('tourPrev').addEventListener('click',()=>{if(tourI>0){tourI--;tourShow()}});
+$('tourSkip').addEventListener('click',tourClose);
+$('tourOpen').addEventListener('click',()=>{$('thVeil').hidden=true;tourOpen()});
+addEventListener('keydown',ev=>{if($('tour').hidden)return;if(ev.key==='Escape')tourClose();else if(ev.key==='ArrowRight')$('tourNext').click();else if(ev.key==='ArrowLeft')$('tourPrev').click()});
+setTimeout(()=>{let seen=null;try{seen=localStorage.getItem('cal.tour')}catch(e){}if(!seen)tourOpen()},500);
 window.claude?.hot?.snapshot(()=>({Y,M,sel,view,period,anchor,diaryDate,lf}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
