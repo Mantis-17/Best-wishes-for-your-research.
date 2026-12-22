@@ -671,7 +671,7 @@ const ENC=["慢慢來也是一種前進。", "今天做不完的事，明天的�
 const EK=151;
 const encFor=s=>{const[a,b,c]=s.split('-').map(Number);const n=Math.round(Date.UTC(a,b-1,c)/864e5);const L=ENC.length;return ENC[(((n*EK)%L)+L)%L]};
 // 未來日子的語錄先藏起來（測試期間 false，送出前改成 true）
-const HIDE_FUTURE=false;
+const HIDE_FUTURE=true;
 const SPROUT='<path d="M60 82V48"/><path class="a" d="M60 52c-4-16-18-24-32-22 2 16 16 24 32 22zM60 44c4-14 18-22 32-20-2 14-16 22-32 20z"/><path d="M40 82h40"/>';
 const LOCK='<rect x="34" y="40" width="52" height="40" rx="6"/><path d="M44 40V30a16 16 0 0 1 32 0v10"/><circle class="a" cx="60" cy="58" r="5"/><path class="a" d="M60 63v7"/>';
 const quoteFor=s=>{const[a,b,c]=s.split('-').map(Number);const n=Math.round(Date.UTC(a,b-1,c)/864e5);const L=QUOTES.length;return QUOTES[(((n*QK)%L)+L)%L]};
