@@ -462,16 +462,17 @@ main{max-width:1240px;margin:0 auto;padding:0 max(12px,env(safe-area-inset-right
 #tourPrev:disabled{opacity:.4}
 #tourOpen,#letterOpen{display:block;margin:6px auto 0;border:0;background:transparent;color:var(--soft);text-decoration:underline;min-height:40px;font-size:15px}
 #letter,#renew{position:fixed;inset:0;z-index:46;display:grid;place-items:center;padding:20px;background:color-mix(in srgb,var(--acc) 12%,var(--bg))}
+#letter{background:#eef4f8}
 #letter[hidden],#renew[hidden]{display:none}
 .env{position:relative;width:270px;height:180px;border:0;padding:0;background:transparent;cursor:pointer;perspective:800px}
 .env>span{position:absolute;display:block}
-.eback{inset:0;border-radius:10px;background:color-mix(in srgb,var(--acc) 30%,#fff)}
+.eback{inset:0;border-radius:10px;background:#dbe7f0}
 .epaper{left:14px;right:14px;top:14px;height:150px;border-radius:6px;background:#fff;box-shadow:0 1px 4px rgb(0 0 0/.1);transition:transform .6s .35s ease}
-.efront{inset:0;border-radius:10px;background:color-mix(in srgb,var(--acc) 22%,#fff);clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%)}
-.eflap{left:0;right:0;top:0;height:110px;background:color-mix(in srgb,var(--acc) 38%,#fff);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .5s ease;border-radius:10px 10px 0 0}
-.eseal{left:50%;top:84px;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:var(--acc);display:grid!important;place-items:center;box-shadow:0 2px 6px rgb(0 0 0/.2);transition:opacity .2s}
+.efront{inset:0;border-radius:10px;background:#ffffff;box-shadow:0 2px 10px rgb(60 90 120/.12);clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%)}
+.eflap{left:0;right:0;top:0;height:110px;background:#c9dbe8;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .5s ease;border-radius:10px 10px 0 0}
+.eseal{left:50%;top:84px;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:#6f97b6;display:grid!important;place-items:center;box-shadow:0 2px 6px rgb(0 0 0/.2);transition:opacity .2s}
 .eseal svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.ehint{left:0;right:0;top:196px;text-align:center;color:var(--soft);font-size:14px;font-weight:600;animation:lpulse 1.6s ease-in-out infinite}
+.ehint{left:0;right:0;top:196px;text-align:center;color:#7f8d98;font-size:14px;font-weight:600;animation:lpulse 1.6s ease-in-out infinite}
 @keyframes lpulse{50%{opacity:.4}}
 .eback{z-index:0}.epaper{z-index:1}.efront{z-index:2}.eflap{z-index:3}.eseal{z-index:4}
 .env.open .eflap{transform:rotateX(180deg);z-index:0}
@@ -483,7 +484,14 @@ main{max-width:1240px;margin:0 auto;padding:0 max(12px,env(safe-area-inset-right
 @keyframes lin{from{opacity:0;transform:translateY(40px) scale(.96)}}
 .ltext p{margin:0 0 12px;font-size:16px;line-height:1.8}
 .ltext p:first-child{font-weight:800;font-size:17px}
+.ltext .lstamp{text-align:right;font-size:13px;color:#9a9a9a;margin-top:-6px}
+.d .lmk{position:absolute;top:4px;left:4px;width:13px;height:13px;fill:none;stroke:var(--acc);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.lmemo{display:flex;align-items:center;gap:12px;width:100%;text-align:start;border:1px solid color-mix(in srgb,var(--acc) 35%,var(--line));background:color-mix(in srgb,var(--acc) 8%,var(--card));color:var(--ink);border-radius:14px;padding:10px 14px;margin:0 0 12px}
+.lmemo svg{flex:none;width:30px;height:30px;fill:none;stroke:var(--acc);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lmemo b{display:block;font-size:15px}
+.lmemo small{color:var(--soft);font-size:13px}
 .ltext .lsign{text-align:right;margin-top:18px;color:#6b6b6b}
+#letterDone{background:#6f97b6!important}
 #letterDone,.rnbtns button{width:100%;height:48px;border-radius:14px;border:0;background:var(--acc);color:#fff;font-weight:800;font-size:16px;margin-top:6px}
 .rncard{width:100%;max-width:400px;max-height:88vh;overflow:auto;background:var(--card);color:var(--ink);border-radius:20px;padding:20px 20px 18px;box-shadow:0 12px 40px rgb(0 0 0/.18);animation:lin .45s ease both}
 .rnTag{display:block;color:var(--soft);font-size:12px;font-weight:700;letter-spacing:.05em}
@@ -522,7 +530,7 @@ main{max-width:1240px;margin:0 auto;padding:0 max(12px,env(safe-area-inset-right
     <span class="ehint">點一下打開</span>
   </button>
   <div class="lcard" id="lcard" hidden>
-    <div class="ltext"><p>給每天都在燃燒生命的妳：</p><p>這是一份小小的禮物。</p><p>裡面有一整年的驗室（厭世）語錄，陪妳一起厭世；翻到背面，還有一點小溫暖（或索然無味的雞湯）。</p><p>開心、難過、生氣、累的時候，都可以按一下心情按鈕來發洩；喜怒哀樂，也都可以寫進日記裡抒發。</p><p>未來可能會有很多不確定，但都希望妳無論是出國前的準備，或是出國後，皆一切平安順利，吃得好、睡得飽，p 值都站在妳這邊，財富自動自發進妳口袋。</p><p>願主保守妳出入平安。我這邊沒什麼神力，只能用這個日曆每天幫妳加持一下。</p><p class="lsign">By Mantis</p></div>
+    <div class="ltext"><p>給每天都在燃燒生命的妳：</p><p>這是一份小小的禮物。</p><p>裡面有一整年的驗室（厭世）語錄，陪妳一起厭世；翻到背面，還有一點小溫暖（或索然無味的雞湯）。</p><p>開心、難過、生氣、累的時候，都可以按一下心情按鈕來發洩；喜怒哀樂，也都可以寫進日記裡抒發。</p><p>未來可能會有很多不確定，但都希望妳無論是出國前的準備，或是出國後，皆一切平安順利，吃得好、睡得飽，p 值都站在妳這邊，財富自動自發進妳口袋。</p><p>願主保守妳出入平安。我這邊沒什麼神力，只能用這個日曆每天幫妳加持一下。</p><p class="lsign">By Mantis</p><p class="lstamp" id="lstamp" hidden></p></div>
     <button id="letterDone" type="button">開始使用</button>
   </div>
 </div>
@@ -799,7 +807,7 @@ const THEMES={
   default:{n:'深藍桃紅（原本）'}
 };
 const TH_KEY='cal.theme';
-let theme={id:'default',acc:''};
+let theme={id:'mist',acc:''};
 try{const t=JSON.parse(localStorage.getItem(TH_KEY)||'null');if(t&&THEMES[t.id])theme=t}catch(e){}
 const DEF_MOOD=['#e39b00','#2a8bb0','#d93a2b','#8a73c4'];
 function applyTheme(){
@@ -984,7 +992,8 @@ function renderDay(){
       (evs.length?(both?'<h4 class="sub2">行程</h4>':'')+evs.map(evRow).join(''):'')+
       (tds.length?(both?'<h4 class="sub2">待辦</h4>':'')+`<div class="dsec0">${tds.map(todoRow).join('')}</div>`:''));
   const m=moodOf(sel),tot=(m.h|0)+(m.s|0)+(m.a|0)+(m.t|0),dy=(S.diary.get(sel)?.text||'').trim();
-  $('dMood').innerHTML=`<h3 class="mini">心情與日記</h3>`+(isT?moodBar():(tot?`<div class="chips">${Object.keys(MD).map(k=>`<span><i style="background:${MD[k].c}"></i>${MD[k].n} ${m[k]|0}</span>`).join('')}</div>`:''))+
+  const la=letterAt();
+  $('dMood').innerHTML=(la&&la.slice(0,10)===sel?`<button class="lmemo" id="lmemo" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6.5L20.5 7"/></svg><span><b>這天，妳拆開了這封信</b><small>${la.slice(11,16)}・點這裡再讀一次</small></span></button>`:'')+`<h3 class="mini">心情與日記</h3>`+(isT?moodBar():(tot?`<div class="chips">${Object.keys(MD).map(k=>`<span><i style="background:${MD[k].c}"></i>${MD[k].n} ${m[k]|0}</span>`).join('')}</div>`:''))+
     (dy?`<button class="dlink" id="openDiary" type="button"><span>${esc(dy.slice(0,80))}${dy.length>80?'…':''}</span><b>看日記 ›</b></button>`:`<button class="add2" id="openDiary" type="button">寫${isT?'今天':'這天'}的心情日記</button>`);
 }
 function renderAgenda(){
@@ -1019,7 +1028,7 @@ function render(){
   for(const v in VIEWS){$(VIEWS[v]).hidden=view!==v;$(TABS[v]).setAttribute('aria-pressed',view===v)}
   $('fab').hidden=view==='mood';
   $('fab').setAttribute('aria-label','新增行程或待辦');
-  if(view==='month'){renderGrid();renderDay();renderMoodCounts()}
+  if(view==='month'){renderGrid();renderDay();renderMoodCounts();markLetterDay()}
   else if(view==='list')renderAgenda();
   else{renderMoodCounts();renderStats();renderDiary();renderBackup()}
   renderBadge();renderRemind();
@@ -1108,7 +1117,7 @@ $('grid').addEventListener('click',ev=>{
   if(s===sel&&onDay(s).length===0&&!todoList().some(t=>t.date===s)){openSheet(null,s);return}
   sel=s;const d=pd(s);
   if(d.getMonth()!==M||d.getFullYear()!==Y){Y=d.getFullYear();M=d.getMonth()}
-  render();
+  render();renewOnDay(s);
 });
 document.addEventListener('click',ev=>{
   const b=ev.target.closest('.ev');if(b){const e=events.get(b.dataset.id);if(e)openSheet(e,null,'ev');return}
@@ -1243,7 +1252,8 @@ function renderBackup(){
 }
 $('bkSave').addEventListener('click',async()=>{
   const data={};for(const k in KINDS)data[k]=[...S[k].values()];
-  const txt=JSON.stringify({app:'lab-calendar',version:1,exported:new Date().toISOString(),data});
+  const extra={};try{for(const k of ['cal.letterAt','cal.renew'])if(localStorage.getItem(k))extra[k]=localStorage.getItem(k)}catch(e){}
+  const txt=JSON.stringify({app:'lab-calendar',version:1,exported:new Date().toISOString(),data,extra});
   const name='日曆備份.json',blob=new Blob([txt],{type:'application/json'});
   let ok=false;
   try{const f=new File([blob],name,{type:'application/json'});if(navigator.canShare?.({files:[f]})){await navigator.share({files:[f],title:name});ok=true}}catch(e){if(e&&e.name==='AbortError')return}
@@ -1257,6 +1267,7 @@ $('bkFile').addEventListener('change',async()=>{
     const j=JSON.parse(await f.text());if(!j||j.app!=='lab-calendar'||!j.data)throw 0;
     let n=0;
     for(const k in KINDS){for(const it of (j.data[k]||[])){if(!KINDS[k].ok(it))continue;const cur=S[k].get(it.id);if(!cur||(it.updated||0)>=(cur.updated||0)){S[k].set(it.id,it);n++}}saveLocal(k)}
+    try{for(const k of ['cal.letterAt','cal.renew'])if(typeof j.extra?.[k]==='string'&&!localStorage.getItem(k)){localStorage.setItem(k,j.extra[k]);if(k==='cal.letterAt')localStorage.setItem('cal.letter','1')}}catch(e){}
     render();renderBackup();toast(`已還原 ${n} 筆資料`);
   }catch(e){toast('這個檔案不是日曆的備份檔')}
 });
@@ -1318,12 +1329,17 @@ addEventListener('keydown',ev=>{if($('tour').hidden)return;if(ev.key==='Escape')
 /* 開場信、年度續約 */
 const LKEY='cal.letter',RKEY='cal.renew',RENEW_DAY='2027-12-31';
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
-function letterOpen(){const e=$('envBtn');e.classList.remove('open');e.hidden=false;$('lcard').hidden=true;$('letter').hidden=false}
-$('envBtn').addEventListener('click',()=>{const e=$('envBtn');if(e.classList.contains('open'))return;e.classList.add('open');setTimeout(()=>{e.hidden=true;$('lcard').hidden=false},1000)});
+/* 拆信紀念日 */
+function letterAt(){try{return localStorage.getItem('cal.letterAt')||''}catch(e){return ''}}
+function markLetterDay(){const la=letterAt();if(!la)return;const c=document.querySelector(`#grid [data-d="${la.slice(0,10)}"]`);if(c&&!c.querySelector('.lmk')){c.insertAdjacentHTML('beforeend','<svg class="lmk" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6.5L20.5 7"/></svg>');c.setAttribute('aria-label',(c.getAttribute('aria-label')||'')+'，拆信紀念日')}}
+function showStamp(){const la=letterAt(),el=$('lstamp');if(!la){el.hidden=true;return}const d=pd(la.slice(0,10));el.textContent=`拆信時間：${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日 ${la.slice(11,16)}`;el.hidden=false}
+document.addEventListener('click',ev=>{if(ev.target.closest('#lmemo'))letterOpen()});
+function letterOpen(){showStamp();const e=$('envBtn');e.classList.remove('open');e.hidden=false;$('lcard').hidden=true;$('letter').hidden=false}
+$('envBtn').addEventListener('click',()=>{const e=$('envBtn');if(e.classList.contains('open'))return;if(!letterAt()){const n=new Date();try{localStorage.setItem('cal.letterAt',`${ds(n)} ${pad(n.getHours())}:${pad(n.getMinutes())}`)}catch(x){}showStamp();if(view==='month'){markLetterDay();renderDay()}}e.classList.add('open');setTimeout(()=>{e.hidden=true;$('lcard').hidden=false},1000)});
 $('letterDone').addEventListener('click',()=>{$('letter').hidden=true;const first=!lsGet(LKEY);lsSet(LKEY,'1');if(first&&!lsGet('cal.tour'))setTimeout(tourOpen,250);else setTimeout(maybeRenew,300)});
 $('letterOpen').addEventListener('click',()=>{$('thVeil').hidden=true;letterOpen()});
 const RN_OPTS=['非常滿意（p < 0.001）','滿意（p < 0.05）','普通（趨勢是對的）','不太滿意（建議補實驗）'];
-let rnPick=-1;
+let rnPick=-1,rnTest=false;
 function renewShow(step){
   const b=$('rnBody');
   if(step===1){b.innerHTML=`<p>親愛的用戶您好，感謝您一年以來的使用與信任，希望有起到一起厭世的作用。<br>本日曆合約將於 <b>今天</b> 到期，以下有兩題簡短問卷，耽誤您十秒鐘。</p><p class="rnq">Q1. 這一年的使用滿意度？</p><div class="rnopts">${RN_OPTS.map((t,i)=>`<button type="button" data-rn="${i}" aria-pressed="${i===rnPick}">${t}</button>`).join('')}</div><div class="rnbtns"><button type="button" id="rnNext">下一題</button></div>`}
@@ -1333,10 +1349,18 @@ function renewShow(step){
 document.addEventListener('click',ev=>{
   const o=ev.target.closest('[data-rn]');if(o){rnPick=+o.dataset.rn;document.querySelectorAll('[data-rn]').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.rn===rnPick)));return}
   if(ev.target.closest('#rnNext')){if(rnPick<0){toast('先選一個嘛');return}renewShow(2);return}
-  const r=ev.target.closest('[data-rnr]');if(r){lsSet(RKEY,JSON.stringify({score:RN_OPTS[rnPick],renew:r.dataset.rnr,at:todayS()}));renewShow(r.dataset.rnr);return}
+  const r=ev.target.closest('[data-rnr]');if(r){if(!rnTest)lsSet(RKEY,JSON.stringify({score:RN_OPTS[rnPick],renew:r.dataset.rnr,at:todayS()}));renewShow(r.dataset.rnr);return}
   if(ev.target.closest('#rnClose'))$('renew').hidden=true;
 });
-function renewOpen(){rnPick=-1;renewShow(1);$('renew').hidden=false}
+function renewOpen(test){rnTest=!!test;rnPick=-1;renewShow(1);$('renew').hidden=false}
+/* 點到 2027/12/31 那天也會出現；測試期間（未開啟隱藏未來語錄）可以先預覽，不會記錄 */
+function renewOnDay(s){
+  if(s!==RENEW_DAY)return;
+  if(!HIDE_FUTURE){setTimeout(()=>renewOpen(true),300);return}
+  if(todayS()<RENEW_DAY)return;
+  let saved=null;try{saved=JSON.parse(lsGet(RKEY)||'null')}catch(e){}
+  setTimeout(()=>{if(saved){rnTest=true;renewShow(saved.renew==='yes'?'yes':'wait');$('renew').hidden=false}else renewOpen()},300);
+}
 function maybeRenew(){
   if(todayS()<RENEW_DAY||lsGet(RKEY)||!lsGet(LKEY))return false;
   if(['letter','tour','renew','bday','thVeil'].some(id=>$(id)&&!$(id).hidden))return false;
@@ -1346,7 +1370,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout
 setInterval(maybeRenew,60000);
 /* 點年月快速跳日期 */
 $('jump').addEventListener('click',()=>{try{$('jump').showPicker()}catch(e){}});
-$('jump').addEventListener('change',()=>{const v=$('jump').value;if(!/^\d{4}-\d{2}-\d{2}$/.test(v))return;const d=pd(v);Y=d.getFullYear();M=d.getMonth();sel=v;render();const c=document.querySelector(`[data-d="${v}"]`);c&&c.scrollIntoView({block:'nearest'})});
+$('jump').addEventListener('change',()=>{const v=$('jump').value;if(!/^\d{4}-\d{2}-\d{2}$/.test(v))return;const d=pd(v);Y=d.getFullYear();M=d.getMonth();sel=v;render();const c=document.querySelector(`[data-d="${v}"]`);c&&c.scrollIntoView({block:'nearest'});renewOnDay(v)});
 const isStandalone=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
 const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 try{if(isIOS&&!isStandalone&&sessionStorage.getItem('cal.a2hsX')!=='1')$('a2hs').hidden=false}catch(e){}
