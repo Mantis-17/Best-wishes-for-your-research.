@@ -484,6 +484,7 @@ main{max-width:1240px;margin:0 auto;padding:0 max(12px,env(safe-area-inset-right
 @keyframes lin{from{opacity:0;transform:translateY(40px) scale(.96)}}
 .ltext p{margin:0 0 12px;font-size:16px;line-height:1.8}
 .ltext p:first-child{font-weight:800;font-size:17px}
+.qnote{display:block;font-size:13px;font-weight:500;color:var(--soft);margin-top:4px}
 .ltext .lstamp{text-align:right;font-size:13px;color:#9a9a9a;margin-top:-6px}
 .d .lmk{position:absolute;top:4px;left:4px;width:13px;height:13px;fill:none;stroke:var(--acc);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .lmemo{display:flex;align-items:center;gap:12px;width:100%;text-align:start;border:1px solid color-mix(in srgb,var(--acc) 35%,var(--line));background:color-mix(in srgb,var(--acc) 8%,var(--card));color:var(--ink);border-radius:14px;padding:10px 14px;margin:0 0 12px}
@@ -672,6 +673,8 @@ const EK=151;
 const encFor=s=>{const[a,b,c]=s.split('-').map(Number);const n=Math.round(Date.UTC(a,b-1,c)/864e5);const L=ENC.length;return ENC[(((n*EK)%L)+L)%L]};
 // 未來日子的語錄先藏起來（測試期間 false，送出前改成 true）
 const HIDE_FUTURE=true;
+// 語錄從這天開始；更早的日子不顯示，避免往回翻看到之後輪到的語錄
+const Q_START='2026-12-17';
 const SPROUT='<path d="M60 82V48"/><path class="a" d="M60 52c-4-16-18-24-32-22 2 16 16 24 32 22zM60 44c4-14 18-22 32-20-2 14-16 22-32 20z"/><path d="M40 82h40"/>';
 const LOCK='<rect x="34" y="40" width="52" height="40" rx="6"/><path d="M44 40V30a16 16 0 0 1 32 0v10"/><circle class="a" cx="60" cy="58" r="5"/><path class="a" d="M60 63v7"/>';
 const quoteFor=s=>{const[a,b,c]=s.split('-').map(Number);const n=Math.round(Date.UTC(a,b-1,c)/864e5);const L=QUOTES.length;return QUOTES[(((n*QK)%L)+L)%L]};
@@ -966,6 +969,7 @@ function renderGrid(){
   $('grid').innerHTML=h;
 }
 function quoteHTML(s){
+  if(s<Q_START)return `<div class="qin"><div class="qf lock"><svg viewBox="0 0 120 90" aria-hidden="true">${SPROUT}</svg><figcaption><small>這天的驗室語錄</small><p>逝去的過往，<br>不再回頭望</p><span class="qnote">（其實是這時還沒開始動工）</span></figcaption></div></div>`;
   if(HIDE_FUTURE&&s>todayS())return `<div class="qin"><div class="qf lock"><svg viewBox="0 0 120 90" aria-hidden="true">${LOCK}</svg><figcaption><small>這天的驗室語錄</small><p>還沒到喔，<br>那天再打開看看</p></figcaption></div></div>`;
   const[qt,qa]=quoteFor(s);
   const m=moodFor(qt),pic=m?`<g transform="translate(2 10) scale(.84)">${ART[qa]}</g>${DECO[m]}`:ART[qa];
