@@ -18,7 +18,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html,body{height:100%}
+html,body{height:100%;touch-action:manipulation}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Overpass,"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -30,7 +30,11 @@ button{cursor:pointer}
 <style>
 header{background:var(--head);color:var(--headInk);border-bottom:1px solid var(--headLine);padding:calc(env(safe-area-inset-top) + 14px) max(16px,env(safe-area-inset-right)) 14px max(16px,env(safe-area-inset-left))}
 .hrow{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-#title{margin:0;font-size:clamp(32px,8vw,48px);line-height:1.05;font-weight:800;flex:1;letter-spacing:-.01em}
+.ttl{position:relative;flex:1;min-width:0}
+#title{margin:0;font-size:clamp(32px,8vw,48px);line-height:1.05;font-weight:800;letter-spacing:-.01em}
+#title .tdrop{font-size:.42em;vertical-align:middle;margin-left:6px;opacity:.7}
+#jump{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;border:0;padding:0;margin:0;font-size:16px;-webkit-appearance:none;appearance:none;cursor:pointer;background:transparent;color:transparent}
+#jump[hidden]{display:none}
 #title small{display:block;font-size:15px;font-weight:600;color:var(--headSoft);letter-spacing:0;margin-top:4px}
 .nav{display:flex;gap:6px}
 .nav button{min-width:44px;height:44px;border-radius:22px;border:1px solid var(--headLine);background:transparent;color:var(--headInk);font-weight:600;padding:0 14px}
@@ -41,7 +45,7 @@ header{background:var(--head);color:var(--headInk);border-bottom:1px solid var(-
 </style>
 <header>
   <div class="hrow">
-    <h1 id="title">日曆<small>&nbsp;</small></h1>
+    <div class="ttl"><h1 id="title">日曆<small>&nbsp;</small></h1><input id="jump" type="date" min="2020-01-01" max="2035-12-31" aria-label="跳到指定日期"></div>
     <div class="nav">
       <button id="prev" aria-label="上個月">‹</button>
       <button id="themeBtn" type="button" aria-label="主題色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 1.6-2.1-.5-1.3.4-2.4 1.7-2.4H18a3 3 0 0 0 3-3c0-5-4-8.5-9-8.5z"/><circle cx="7.5" cy="11" r="1.3"/><circle cx="10.5" cy="7.3" r="1.3"/><circle cx="15" cy="7.5" r="1.3"/></svg></button>
@@ -937,7 +941,8 @@ function renderHeader(){
   $('prev').hidden=$('next').hidden=!cal;
   if(view==='list'){const n=todoList().filter(t=>!t.done).length;$('title').innerHTML=`清單<small>${n?'待辦 '+n+' 件還沒做':'待辦全部完成'}</small>`}
   else if(view==='mood')$('title').innerHTML=`心情<small>${mdTxt(todayS())}</small>`;
-  else $('title').innerHTML=`${M+1}月<small>${Y}年</small>`;
+  else $('title').innerHTML=`${M+1}月<span class="tdrop" aria-hidden="true">▾</span><small>${Y}年</small>`;
+  $('jump').hidden=view!=='month';$('jump').value=sel||todayS();
 }
 function renderGrid(){
   const first=new Date(Y,M,1),start=new Date(Y,M,1-first.getDay()),t=todayS();
@@ -1304,7 +1309,7 @@ function tourShow(){
   $('tourNext').textContent=tourI===TOUR.length-1?'開始使用':'下一步';
 }
 function tourOpen(){tourI=0;tourShow();$('tour').hidden=false;$('tourNext').focus()}
-function tourClose(){$('tour').hidden=true;try{localStorage.setItem('cal.tour','1')}catch(e){}}
+function tourClose(){$('tour').hidden=true;try{localStorage.setItem('cal.tour','1')}catch(e){}setTimeout(maybeRenew,300)}
 $('tourNext').addEventListener('click',()=>{if(tourI<TOUR.length-1){tourI++;tourShow()}else tourClose()});
 $('tourPrev').addEventListener('click',()=>{if(tourI>0){tourI--;tourShow()}});
 $('tourSkip').addEventListener('click',tourClose);
@@ -1315,7 +1320,7 @@ const LKEY='cal.letter',RKEY='cal.renew',RENEW_DAY='2027-12-31';
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 function letterOpen(){const e=$('envBtn');e.classList.remove('open');e.hidden=false;$('lcard').hidden=true;$('letter').hidden=false}
 $('envBtn').addEventListener('click',()=>{const e=$('envBtn');if(e.classList.contains('open'))return;e.classList.add('open');setTimeout(()=>{e.hidden=true;$('lcard').hidden=false},1000)});
-$('letterDone').addEventListener('click',()=>{$('letter').hidden=true;const first=!lsGet(LKEY);lsSet(LKEY,'1');if(first&&!lsGet('cal.tour'))setTimeout(tourOpen,250)});
+$('letterDone').addEventListener('click',()=>{$('letter').hidden=true;const first=!lsGet(LKEY);lsSet(LKEY,'1');if(first&&!lsGet('cal.tour'))setTimeout(tourOpen,250);else setTimeout(maybeRenew,300)});
 $('letterOpen').addEventListener('click',()=>{$('thVeil').hidden=true;letterOpen()});
 const RN_OPTS=['非常滿意（p < 0.001）','滿意（p < 0.05）','普通（趨勢是對的）','不太滿意（建議補實驗）'];
 let rnPick=-1;
@@ -1332,12 +1337,22 @@ document.addEventListener('click',ev=>{
   if(ev.target.closest('#rnClose'))$('renew').hidden=true;
 });
 function renewOpen(){rnPick=-1;renewShow(1);$('renew').hidden=false}
+function maybeRenew(){
+  if(todayS()<RENEW_DAY||lsGet(RKEY)||!lsGet(LKEY))return false;
+  if(['letter','tour','renew','bday','thVeil'].some(id=>$(id)&&!$(id).hidden))return false;
+  renewOpen();return true;
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(maybeRenew,400)});
+setInterval(maybeRenew,60000);
+/* 點年月快速跳日期 */
+$('jump').addEventListener('click',()=>{try{$('jump').showPicker()}catch(e){}});
+$('jump').addEventListener('change',()=>{const v=$('jump').value;if(!/^\d{4}-\d{2}-\d{2}$/.test(v))return;const d=pd(v);Y=d.getFullYear();M=d.getMonth();sel=v;render();const c=document.querySelector(`[data-d="${v}"]`);c&&c.scrollIntoView({block:'nearest'})});
 const isStandalone=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
 const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 try{if(isIOS&&!isStandalone&&sessionStorage.getItem('cal.a2hsX')!=='1')$('a2hs').hidden=false}catch(e){}
 $('a2hsX').addEventListener('click',()=>{$('a2hs').hidden=true;try{sessionStorage.setItem('cal.a2hsX','1')}catch(e){}});
 setTimeout(()=>{
-  if(todayS()>=RENEW_DAY&&!lsGet(RKEY)&&lsGet(LKEY)){renewOpen();return}
+  if(maybeRenew())return;
   if(!lsGet(LKEY)){letterOpen();return}
   if(!lsGet('cal.tour'))tourOpen();
 },500);
