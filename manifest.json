@@ -1,10 +1,10 @@
 {
-  "name": "日曆",
-  "short_name": "日曆",
+  "name": "Daily LTP",
+  "short_name": "Daily LTP",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#fbfbf2",
+  "background_color": "#eef4f8",
   "theme_color": "#13242e",
   "icons": [
     {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
