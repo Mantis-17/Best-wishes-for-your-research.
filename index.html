@@ -510,7 +510,47 @@ main{max-width:1240px;margin:0 auto;padding:0 max(12px,env(safe-area-inset-right
 #a2hs b{color:var(--hol)}
 #a2hs button{margin-left:auto;border:0;background:transparent;color:var(--soft);font-size:20px;line-height:1;min-width:32px;min-height:32px}
 #thDone{width:100%;margin-top:18px;height:48px;border-radius:14px;border:0;background:var(--acc);color:#fff;font-weight:800}
+/* 國定假日小動畫 */
+#holFx{position:fixed;inset:0;z-index:45;overflow:hidden;display:grid;place-items:center;background:color-mix(in srgb,var(--fx) 20%,var(--bg));animation:fxIn .35s ease both;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#holFx.out{animation:fxOut .45s ease forwards}
+@keyframes fxIn{from{opacity:0}}
+@keyframes fxOut{to{opacity:0}}
+#holFx .fxl{position:absolute;inset:0;pointer-events:none}
+#holFx .fxp{position:absolute;display:block;animation-fill-mode:both;animation-timing-function:linear}
+#holFx .fxp svg{display:block;width:100%;height:100%}
+#holFx .fxc{position:relative;text-align:center;padding:24px 28px;max-width:320px;animation:fxPop .7s cubic-bezier(.2,1.4,.4,1) .15s both}
+#holFx .fxc svg{width:112px;height:112px;fill:none;stroke:var(--fx);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 6px 16px color-mix(in srgb,var(--fx) 35%,transparent))}
+#holFx .fxc b{display:block;font-size:24px;margin-top:10px;color:var(--ink)}
+#holFx .fxc span{display:block;margin-top:6px;font-size:15.5px;line-height:1.6;color:var(--soft)}
+#holFx .fxc em{display:block;margin-top:14px;font-style:normal;font-size:13.5px;line-height:1.7;color:var(--soft);padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--card) 70%,transparent)}
+#holFx.dark .fxc em{background:rgba(255,255,255,.08);color:#d8dfec}
+#holFx .fxc small{display:block;margin-top:18px;font-size:12.5px;color:var(--soft);opacity:.75}
+@keyframes fxPop{0%{transform:scale(.3);opacity:0}60%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}
+@keyframes fxFall{from{transform:translate(0,-12vh) rotate(0)}to{transform:translate(var(--x),115vh) rotate(var(--r))}}
+@keyframes fxRise{from{transform:translate(0,12vh)}to{transform:translate(var(--x),-118vh) rotate(var(--r))}}
+@keyframes fxTw{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1)}}
+@keyframes fxShard{0%{transform:rotate(var(--a)) translateX(0) scale(1.3);opacity:1}65%{opacity:1}100%{transform:rotate(var(--a)) translateX(var(--d)) translateY(14px) scale(.5);opacity:0}}
+#holFx.dark{background:radial-gradient(ellipse at 50% 30%,#24345a,#121a2e 75%)}
+#holFx.dark .fxc b{color:#f4f1e8}#holFx.dark .fxc span,#holFx.dark .fxc small{color:#b9c3d6}
+@keyframes fxShoot{0%{transform:translate(0,0) rotate(-28deg);opacity:0}10%{opacity:1}100%{transform:translate(-110vw,58vw) rotate(-28deg);opacity:0}}
+@keyframes fxFly{0%{transform:translate(-25vw,0)}25%{transform:translate(10vw,-14px)}50%{transform:translate(45vw,6px)}75%{transform:translate(80vw,-10px)}100%{transform:translate(125vw,0)}}
+@keyframes fxRipple{0%{transform:scale(.15);opacity:.9}100%{transform:scale(2.6);opacity:0}}
+@keyframes fxGlow{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:scale(1)}}
+@keyframes fxSpin{from{opacity:0;transform:rotate(0)}15%{opacity:1}to{opacity:1;transform:rotate(40deg)}}
+@keyframes fxWave{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.d.fest i{color:var(--ms);font-weight:700}
+.d.fest .hi{stroke:var(--ms)}
+.holcard.fest{border-color:color-mix(in srgb,var(--ms) 35%,var(--card));background:color-mix(in srgb,var(--ms) 7%,var(--card))}
+.holcard.fest svg{stroke:var(--ms)}
+.holcard.fest .fxBtn{color:var(--ms);border-color:color-mix(in srgb,var(--ms) 55%,var(--card))}
+@keyframes fxSwing{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+@keyframes fxBoat{from{transform:translateX(-45vw)}to{transform:translateX(130vw)}}
+@keyframes fxBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}
+@keyframes fxStamp{0%{transform:scale(2.4) rotate(-18deg);opacity:0}30%{transform:scale(.9) rotate(-12deg);opacity:1}45%{transform:scale(1) rotate(-12deg)}85%{opacity:1}100%{opacity:0;transform:scale(1) rotate(-12deg)}}
+@keyframes fxPulse{0%{opacity:0;transform:scale(.4)}40%{opacity:1;transform:scale(1.1)}70%{transform:scale(.95)}100%{opacity:1;transform:scale(1)}}
+.holcard .fxBtn{flex:none;border:1.5px solid color-mix(in srgb,var(--hol) 55%,var(--card));background:transparent;color:var(--hol);border-radius:12px;min-height:40px;padding:0 12px;font-weight:700;font-size:14px;white-space:nowrap}
 </style>
+<div id="holFx" hidden role="dialog" aria-label="節日動畫"></div>
 <div id="bday" hidden role="dialog" aria-modal="true" aria-label="生日驚喜">
   <div id="bdConfetti" aria-hidden="true"></div>
   <div class="bdbox"><button id="bdClose" type="button" aria-label="關閉">×</button><div id="bdStage"></div></div>
@@ -589,13 +629,32 @@ const lunar=d=>{
 };
 
 /* 國定假日與補假（行政院人事行政總處 115、116 年辦公日曆） */
-const HOL={"2026-12-25": ["行憲", "行憲紀念日"], "2027-01-01": ["元旦", "中華民國開國紀念日"], "2027-02-04": ["小年夜", "除夕前一日"], "2027-02-05": ["除夕", "除夕"], "2027-02-06": ["春節", "春節（初一）"], "2027-02-07": ["春節", "春節（初二）"], "2027-02-08": ["春節", "春節（初三）"], "2027-02-09": ["補假", "春節補假"], "2027-02-10": ["補假", "春節補假"], "2027-02-28": ["228", "和平紀念日"], "2027-03-01": ["補假", "和平紀念日補假"], "2027-04-04": ["兒童節", "兒童節"], "2027-04-05": ["清明", "民族掃墓節（清明節）"], "2027-04-06": ["補假", "兒童節補假"], "2027-04-30": ["補假", "勞動節補假"], "2027-05-01": ["勞動節", "勞動節"], "2027-06-09": ["端午", "端午節"], "2027-09-15": ["中秋", "中秋節"], "2027-09-28": ["教師節", "孔子誕辰紀念日（教師節）"], "2027-10-10": ["國慶", "國慶日"], "2027-10-11": ["補假", "國慶日補假"], "2027-10-25": ["光復節", "臺灣光復暨金門古寧頭大捷紀念日"], "2027-12-24": ["補假", "行憲紀念日補假"], "2027-12-25": ["行憲", "行憲紀念日"], "2027-12-31": ["補假", "開國紀念日補假（2028 元旦）"]};
+const HOL={"2026-12-25": ["聖誕", "聖誕節（行憲紀念日）"], "2027-01-01": ["元旦", "中華民國開國紀念日"], "2027-02-04": ["小年夜", "除夕前一日"], "2027-02-05": ["除夕", "除夕"], "2027-02-06": ["春節", "春節（初一）"], "2027-02-07": ["春節", "春節（初二）"], "2027-02-08": ["春節", "春節（初三）"], "2027-02-09": ["補假", "春節補假"], "2027-02-10": ["補假", "春節補假"], "2027-02-28": ["228", "和平紀念日"], "2027-03-01": ["補假", "和平紀念日補假"], "2027-04-04": ["兒童節", "兒童節"], "2027-04-05": ["清明", "民族掃墓節（清明節）"], "2027-04-06": ["補假", "兒童節補假"], "2027-04-30": ["補假", "勞動節補假"], "2027-05-01": ["勞動節", "勞動節"], "2027-06-09": ["端午", "端午節"], "2027-09-15": ["中秋", "中秋節"], "2027-09-28": ["教師節", "孔子誕辰紀念日（教師節）"], "2027-10-10": ["國慶", "國慶日"], "2027-10-11": ["補假", "國慶日補假"], "2027-10-25": ["光復節", "臺灣光復暨金門古寧頭大捷紀念日"], "2027-12-24": ["補假", "行憲紀念日補假"], "2027-12-25": ["聖誕", "聖誕節（行憲紀念日）"], "2027-12-31": ["補假", "開國紀念日補假（2028 元旦）"]};
 
 const HICON={"fire": "<path d=\"M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.8 2.8M16.2 16.2L19 19M5 19l2.8-2.8M16.2 7.8L19 5\"/><circle cx=\"12\" cy=\"12\" r=\"1.8\"/>", "lantern": "<path d=\"M12 1.5v2.5M9 4h6M7.5 18c-1.6-1.4-2.5-3.5-2.5-5.5S5.9 7.4 7.5 6h9c1.6 1.4 2.5 3.5 2.5 6.5s-.9 4.1-2.5 5.5z\"/><path d=\"M12 6v12M5.2 12h13.6M9 18h6M12 18v4.5\"/>", "hotpot": "<path d=\"M3 11h18a9 7.5 0 0 1-18 0z\"/><path d=\"M1.5 11h21M8 8c-1-1.5 1-2.5 0-4.5M12 8c-1-1.5 1-2.5 0-4.5M16 8c-1-1.5 1-2.5 0-4.5\"/>", "redenv": "<rect x=\"5\" y=\"2.5\" width=\"14\" height=\"19\" rx=\"2\"/><path d=\"M5 8l7 4.5L19 8\"/><circle cx=\"12\" cy=\"14.5\" r=\"2.3\"/>", "beach": "<path d=\"M3.5 11.5a8.5 8.5 0 0 1 17 0z\"/><path d=\"M12 3v8.5M12 11.5v7.5a1.8 1.8 0 0 0 3.6 0M2.5 22h19\"/>", "dove": "<path d=\"M3 15c3 1.5 7.5.5 9.5-2.5l2-4c1-2 3-2.3 4.2-1.2l2.3.7-2.2 1.3c0 4.3-3.4 8.2-8.3 8.2H4.5z\"/><path d=\"M9 12.5c-.4-4 1.7-7.5 5-8.8.6 3.2-.5 6.6-3.4 8.6\"/><circle cx=\"17.3\" cy=\"8.6\" r=\".5\"/>", "balloon": "<ellipse cx=\"12\" cy=\"9\" rx=\"6\" ry=\"7\"/><path d=\"M11 16h2l-1 1.6zM12 17.6c0 2-2.5 2.2-2 4.9\"/>", "flower": "<circle cx=\"12.0\" cy=\"5.4\" r=\"2.2\"/><circle cx=\"15.4\" cy=\"7.9\" r=\"2.2\"/><circle cx=\"14.1\" cy=\"11.9\" r=\"2.2\"/><circle cx=\"9.9\" cy=\"11.9\" r=\"2.2\"/><circle cx=\"8.6\" cy=\"7.9\" r=\"2.2\"/><circle cx=\"12\" cy=\"9\" r=\"1.2\"/><path d=\"M12 14v8.5M12 19c-2.2-2.2-4.5-2.3-5.6-1.2M12 17c2.2-2.2 4.5-2.3 5.6-1.2\"/>", "pipette": "<path d=\"M10 1.5h4v3h-4zM8.5 4.5h7v8h-7zM10.5 12.5l1 7.5h1l1-7.5M12 20v2.5\"/><path d=\"M15.5 7h2M15.5 9.5h1.5\"/>", "wrench_old": "<path d=\"M14.6 3.4a4.6 4.6 0 0 0-4.4 6L3.4 16.2a2.1 2.1 0 0 0 3 3l6.8-6.8a4.6 4.6 0 0 0 6-4.4l-2.7 2.7-2.4-.6-.6-2.4z\"/>", "zongzi": "<path d=\"M12 2.5L3.5 20h17z\"/><path d=\"M7.4 12h9.2M5.4 16h13.2M12 2.5V20\"/>", "mooncake": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"4.5\"/><path d=\"M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8\"/>", "book": "<path d=\"M2.5 5.5c3.2-1.2 6.4-1 9.5 1 3.1-2 6.3-2.2 9.5-1v13.5c-3.2-1.2-6.4-1-9.5 1-3.1-2-6.3-2.2-9.5-1z\"/><path d=\"M12 6.5V20\"/>", "sunrise": "<path d=\"M2 18h20M5.5 18a6.5 6.5 0 0 1 13 0M12 5v3M4.6 9.6l2 2M19.4 9.6l-2 2M1.5 14h2.5M20 14h2.5M8 21.5h8\"/>", "tree": "<path d=\"M12 4.5L7 11h3l-4.5 6h13L14 11h3z\"/><path d=\"M12 17v4M9.5 21h5M12 1.2l.7 1.4 1.5.2-1.1 1 .3 1.5-1.4-.7-1.4.7.3-1.5-1.1-1 1.5-.2z\"/>", "star": "<path d=\"M12 2.5l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 16.9l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z\"/>"};
 const BDAY='02-19';
 const LOCK_ICON='<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>';
 HICON.cake='<path d="M4 21h16v-8H4zM4 16c2 1.3 4 1.3 6 0s4-1.3 6 0 3 1.3 4 0"/><path d="M8 13V9M12 13V9M16 13V9"/><path d="M8 6.8c-.8-.8 0-1.8 0-2.8.8 1 1 2 0 2.8zM12 6.8c-.8-.8 0-1.8 0-2.8.8 1 1 2 0 2.8zM16 6.8c-.8-.8 0-1.8 0-2.8.8 1 1 2 0 2.8z"/>';
-const HX={"2026-12-25": ["tree", "聖誕快樂！今天也是行憲紀念日，放假"], "2027-01-01": ["fire", "新年快樂！新的一年也要好好的"], "2027-02-04": ["lantern", "小年夜，準備回家過年囉"], "2027-02-05": ["hotpot", "除夕快樂，好好吃頓年夜飯"], "2027-02-06": ["redenv", "新年快樂，恭喜發財"], "2027-02-07": ["redenv", "新年快樂，恭喜發財"], "2027-02-08": ["redenv", "新年快樂，恭喜發財"], "2027-02-09": ["beach", "補假也是假，好好休息"], "2027-02-10": ["beach", "補假最後一天，明天再面對世界"], "2027-02-28": ["dove", "和平紀念日，願平安"], "2027-03-01": ["beach", "補假也是假，好好休息"], "2027-04-04": ["balloon", "兒童節快樂（心裡住著小孩的也算）"], "2027-04-05": ["flower", "清明，慎終追遠"], "2027-04-06": ["beach", "補假也是假，好好休息"], "2027-04-30": ["beach", "勞動節補假，提早開始連假"], "2027-05-01": ["pipette", "勞動節快樂，社畜必須放假！！"], "2027-06-09": ["zongzi", "端午安康"], "2027-09-15": ["mooncake", "中秋快樂，月圓人團圓，就算人不在，心也在"], "2027-09-28": ["book", "教師節快樂（老師今天不要催我）"], "2027-10-10": ["fire", "國慶日快樂"], "2027-10-11": ["beach", "補假也是假，好好休息"], "2027-10-25": ["sunrise", "光復節，放假囉"], "2027-12-24": ["star", "平安夜快樂，今天補假"], "2027-12-25": ["tree", "聖誕快樂！今天也是行憲紀念日"], "2027-12-31": ["fire", "跨年快樂，明年也要好好的"]};
+const HX={"2026-12-25": ["tree", "聖誕快樂！今天是耶穌的生日，順便也是行憲紀念日，放假"], "2027-01-01": ["fire", "新年快樂！新的一年也要好好的"], "2027-02-04": ["lantern", "小年夜，準備回家過年囉"], "2027-02-05": ["hotpot", "除夕快樂，好好吃頓年夜飯"], "2027-02-06": ["redenv", "新年快樂，恭喜發財"], "2027-02-07": ["redenv", "新年快樂，恭喜發財"], "2027-02-08": ["redenv", "新年快樂，恭喜發財"], "2027-02-09": ["beach", "補假也是假，好好休息"], "2027-02-10": ["beach", "補假最後一天，明天再面對世界"], "2027-02-28": ["dove", "和平紀念日，願平安"], "2027-03-01": ["beach", "補假也是假，好好休息"], "2027-04-04": ["balloon", "兒童節快樂（心裡住著小孩的也算）"], "2027-04-05": ["flower", "清明，慎終追遠"], "2027-04-06": ["beach", "補假也是假，好好休息"], "2027-04-30": ["beach", "勞動節補假，提早開始連假"], "2027-05-01": ["pipette", "勞動節快樂，社畜必須放假！！"], "2027-06-09": ["zongzi", "端午安康"], "2027-09-15": ["mooncake", "中秋快樂，月圓人團圓，就算人不在，心也在"], "2027-09-28": ["book", "教師節快樂！老師今天不准催我，但家教老師的妳可以催學生"], "2027-10-10": ["fire", "國慶日快樂"], "2027-10-11": ["beach", "補假也是假，好好休息"], "2027-10-25": ["sunrise", "光復節，放假囉"], "2027-12-24": ["star", "平安夜快樂，今天補假"], "2027-12-25": ["tree", "聖誕快樂！今天是耶穌的生日，順便也是行憲紀念日"], "2027-12-31": ["fire", "跨年快樂，明年也要好好的"]};
+/* 非國定假日的節日與節氣（不放假，只有小圖示和動畫） */
+const FEST={"2026-12-24":["平安夜","平安夜"],"2026-12-31":["跨年","跨年夜"],"2027-02-14":["情人節","西洋情人節"],"2027-02-20":["元宵","元宵節"],"2027-03-21":["春分","春分"],"2027-03-28":["復活節","復活節"],"2027-05-09":["母親節","母親節"],"2027-06-21":["夏至","夏至"],"2027-08-08":["七夕","七夕・父親節"],"2027-09-23":["秋分","秋分"],"2027-10-08":["重陽","重陽節"],"2027-10-31":["萬聖節","萬聖節"],"2027-11-25":["感恩節","感恩節"],"2027-12-22":["冬至","冬至"]};
+Object.assign(HX,{"2026-12-24":["star","平安夜快樂，願妳今晚睡得很平安"],"2026-12-31":["fire","跨年快樂，明年也要好好的"],"2027-02-14":["heart","情人節快樂，先愛自己準沒錯"],"2027-02-20":["skylantern","元宵節快樂，願望都寫上天燈吧"],"2027-03-21":["sprout","春分，晝夜一樣長，萬物開始長"],"2027-03-28":["cross","復活節快樂，主已經復活了！"],"2027-05-09":["carnation","母親節快樂，記得打電話回家"],"2027-06-21":["sun","夏至，一年裡白天最長的一天"],"2027-08-08":["qixi","七夕快樂，也是父親節，記得跟爸爸說聲節日快樂"],"2027-09-23":["maple","秋分，晝夜又一樣長了"],"2027-10-08":["chrys","重陽節，登高望遠，順便爬出實驗室"],"2027-10-31":["pumpkin","萬聖節快樂，不給糖就搗蛋！"],"2027-11-25":["wheat","感恩節快樂，數算這一年的恩典"],"2027-12-22":["tangyuan","冬至快樂，吃碗湯圓長一歲"]});
+const FXVERSE={"2026-12-24":"「在至高之處榮耀歸與神！在地上平安歸與他所喜悅的人！」（路加福音 2:14）","2027-12-24":"「在至高之處榮耀歸與神！在地上平安歸與他所喜悅的人！」（路加福音 2:14）","2026-12-25":"「因今天在大衛的城裡，為你們生了救主，就是主基督。」（路加福音 2:11）","2027-12-25":"「因今天在大衛的城裡，為你們生了救主，就是主基督。」（路加福音 2:11）","2027-03-28":"「他不在這裡，照他所說的，已經復活了。」（馬太福音 28:6）","2027-11-25":"「你們要稱謝耶和華，因他本為善；他的慈愛永遠長存！」（詩篇 107:1）"};
+Object.assign(HICON,{
+ heart:'<path d="M12 20s-7.5-4.6-7.5-10.2A4.1 4.1 0 0 1 12 7.4a4.1 4.1 0 0 1 7.5 2.4C19.5 15.4 12 20 12 20z"/>',
+ skylantern:'<path d="M7.5 3.5h9l-2 13h-5z"/><path d="M9.5 16.5h5M12 16.5v2.5M10 7.5h4M12 19.5c-.8 1-.8 1.8 0 2.5.8-.7.8-1.5 0-2.5z"/>',
+ sprout:'<path d="M12 21v-9"/><path d="M12 12C12 7.5 8.5 5 4 5c0 4.5 3.5 7 8 7z"/><path d="M12 10c0-4 3-6.5 7.5-6.5 0 4-3 6.5-7.5 6.5z"/><path d="M7 21h10"/>',
+ cross:'<path d="M12 2.5v13M8 6.5h8"/><path d="M3 21c2.4-3.2 5.6-4.5 9-4.5s6.6 1.3 9 4.5"/>',
+ carnation:'<path d="M12 12.5V21"/><path d="M12 17c-1.8-1.6-3.8-1.8-5.2-.8M12 15.8c1.8-1.6 3.8-1.8 5.2-.8"/><path d="M6.8 7.5C6.8 4.8 9 3 12 3s5.2 1.8 5.2 4.5c0 2.8-2.3 5-5.2 5s-5.2-2.2-5.2-5z"/><path d="M8.4 6.2l1.4 1.9 1.1-1.9 1.1 1.9 1.1-1.9 1.1 1.9 1.4-1.9"/>',
+ sun:'<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3L7 7M17 17l1.7 1.7M5.3 18.7L7 17M17 7l1.7-1.7"/>',
+ qixi:'<path d="M3 19c2.8-5.5 15.2-5.5 18 0"/><path d="M6.5 4.5l.9 1.9 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2L3.6 6.7l2-.3zM17.5 4.5l.9 1.9 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3z"/>',
+ maple:'<path d="M12 21.5v-6"/><path d="M12 15.5l-6.2-2.2 1.6-2L4 8.2l3.6-.4L7 4.2l3.1 2L12 2.3l1.9 3.9 3.1-2-.6 3.6 3.6.4-3.4 3.1 1.6 2z"/>',
+ chrys:'<circle cx="12" cy="8.5" r="1.8"/><path d="M12 3v2.8M12 11.2v.3M7.4 4.6l2.4 2.2M16.6 4.6l-2.4 2.2M6.2 8.5h3.6M14.2 8.5h3.6M7.4 12.4l2.4-2.2M16.6 12.4l-2.4-2.2"/><path d="M12 12v9M12 17.5c-1.8-1.8-3.8-2-5-1"/>',
+ wheat:'<path d="M12 21.5V8"/><path d="M12 8c-1.8-1.2-2.6-3.2-1.6-5.2 1.9 1 2.7 3.1 1.6 5.2zM12 12.5c-2-1-4.2-.8-5.4-2.6 2-1.1 4.3-.4 5.4 2.6zM12 12.5c2-1 4.2-.8 5.4-2.6-2-1.1-4.3-.4-5.4 2.6zM12 17c-2-1-4.2-.8-5.4-2.6 2-1.1 4.3-.4 5.4 2.6zM12 17c2-1 4.2-.8 5.4-2.6-2-1.1-4.3-.4-5.4 2.6z"/>',
+ pumpkin:'<path d="M12 6.5c-1-2-.5-3.5 1-4.5"/><path d="M12 6.5c-3.5-1.5-8.5-.5-8.5 6.5 0 5 3 8 8.5 8s8.5-3 8.5-8c0-7-5-8-8.5-6.5z"/><path d="M12 6.5c-2 1.5-2.5 8-.1 14.4M12 6.5c2 1.5 2.5 8 .1 14.4"/><path d="M8 12.5l1.5-1 1 1.2M13.5 12.7l1-1.2 1.5 1M9 16.5c2 1 4 1 6 0"/>',
+ tangyuan:'<path d="M3 11.5h18c0 4.8-4 8.5-9 8.5s-9-3.7-9-8.5z"/><circle cx="9.3" cy="9.3" r="2"/><circle cx="14.7" cy="9.3" r="2"/><path d="M9 4.5c.6-1 .6-1.7 0-2.7M14.5 4.8c.6-1 .6-1.7 0-2.7M8 20.5h8"/>'
+});
+const holOf=s=>HOL[s]||FEST[s];
 
 /* 每日職場幹話 + 線條插畫 */
 const ART={
@@ -673,7 +732,7 @@ const ENC=["慢慢來也是一種前進。", "今天做不完的事，明天的�
 const EK=151;
 const encFor=s=>{const[a,b,c]=s.split('-').map(Number);const n=Math.round(Date.UTC(a,b-1,c)/864e5);const L=ENC.length;return ENC[(((n*EK)%L)+L)%L]};
 // 未來日子的語錄先藏起來（測試期間 false，送出前改成 true）
-const HIDE_FUTURE=true;
+const HIDE_FUTURE=false;
 // 語錄從這天開始；更早的日子不顯示，避免往回翻看到之後輪到的語錄
 const Q_START='2026-12-17';
 const SPROUT='<path d="M60 82V48"/><path class="a" d="M60 52c-4-16-18-24-32-22 2 16 16 24 32 22zM60 44c4-14 18-22 32-20-2 14-16 22-32 20z"/><path d="M40 82h40"/>';
@@ -962,10 +1021,10 @@ function renderGrid(){
   let h='';
   for(let i=0;i<42;i++){
     const d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i),s=ds(d),L=lunar(d),evs=onDay(s);
-    const hol=HOL[s],bd=s.slice(5)===BDAY&&s>=Q_START;
-    const cls=['d',d.getMonth()!==M&&'out',(d.getDay()%6===0)&&'we',hol&&'hol',bd&&'bd',s===t&&'tdy',s===sel&&'sel',L&&L.first&&'lm'].filter(Boolean).join(' ');
+    const hol=HOL[s],fe=!hol&&FEST[s],bd=s.slice(5)===BDAY&&s>=Q_START;
+    const cls=['d',d.getMonth()!==M&&'out',(d.getDay()%6===0)&&'we',hol&&'hol',fe&&'fest',bd&&'bd',s===t&&'tdy',s===sel&&'sel',L&&L.first&&'lm'].filter(Boolean).join(' ');
     const dots=evs.slice(0,3).map(e=>`<u style="background:${esc(e.color)}"></u>`).join('')+(tdDays.has(s)?'<u class="tq"></u>':'');
-    h+=`<button class="${cls}" data-d="${s}" aria-label="${d.getMonth()+1}月${d.getDate()}日${hol?'，'+hol[1]:''}${evs.length?'，'+evs.length+'個行程':''}${tdDays.has(s)?'，有待辦':''}">${bd?`<svg class="hi bdi" viewBox="0 0 24 24" aria-hidden="true">${HICON.cake}</svg>`:hol&&HX[s]?`<svg class="hi" viewBox="0 0 24 24" aria-hidden="true">${HICON[HX[s][0]]}</svg>`:''}<b>${d.getDate()}</b><i>${bd?'生日':hol?hol[0]:L?esc(L.first?L.m:L.day):'&nbsp;'}</i><span class="dots">${dots}</span></button>`;
+    h+=`<button class="${cls}" data-d="${s}" aria-label="${d.getMonth()+1}月${d.getDate()}日${hol?'，'+hol[1]:fe?'，'+fe[1]:''}${evs.length?'，'+evs.length+'個行程':''}${tdDays.has(s)?'，有待辦':''}">${bd?`<svg class="hi bdi" viewBox="0 0 24 24" aria-hidden="true">${HICON.cake}</svg>`:(hol||fe)&&HX[s]?`<svg class="hi" viewBox="0 0 24 24" aria-hidden="true">${HICON[HX[s][0]]}</svg>`:''}<b>${d.getDate()}</b><i>${bd?'生日':hol?hol[0]:fe?fe[0]:L?esc(L.first?L.m:L.day):'&nbsp;'}</i><span class="dots">${dots}</span></button>`;
   }
   $('grid').innerHTML=h;
 }
@@ -984,10 +1043,11 @@ function renderDay(){
   const d=pd(sel),L=lunar(d);
   $('dTitle').textContent=`${d.getMonth()+1}月${d.getDate()}日 星期${WD[d.getDay()]}`;
   $('dSub').textContent=L?`農曆${L.m}${L.day}`:'';
-  const hx=HX[sel],ho=HOL[sel];
+  const hx=HX[sel],ho=holOf(sel),isFe=!HOL[sel]&&!!FEST[sel];
   const isBd=sel.slice(5)===BDAY&&sel>=Q_START,bdLock=isBd&&HIDE_FUTURE&&sel>todayS();
-  $('dHol').hidden=!ho&&!isBd;
-  $('dHol').innerHTML=bdLock?`<svg viewBox="0 0 24 24" aria-hidden="true">${LOCK_ICON}</svg><div><b>這天有個小驚喜</b><span>還沒到喔，那天再打開</span></div>`:isBd?`<svg viewBox="0 0 24 24" aria-hidden="true">${HICON.cake}</svg><div><b>生日快樂！</b><span>今天是妳的日子</span></div><button id="bdOpen" type="button">打開生日驚喜</button>`:ho?`${hx?`<svg viewBox="0 0 24 24" aria-hidden="true">${HICON[hx[0]]}</svg>`:''}<div><b>${ho[1]}</b><span>${hx?hx[1].replace('，','，<br>'):'放假'}</span></div>`:'';
+  $('dHol').hidden=!ho&&!isBd;$('dHol').classList.toggle('fest',isFe&&!isBd);
+  $('dHol').innerHTML=bdLock?`<svg viewBox="0 0 24 24" aria-hidden="true">${LOCK_ICON}</svg><div><b>這天有個小驚喜</b><span>還沒到喔，那天再打開</span></div>`:isBd?`<svg viewBox="0 0 24 24" aria-hidden="true">${HICON.cake}</svg><div><b>生日快樂！</b><span>今天是妳的日子</span></div><button id="bdOpen" type="button">打開生日驚喜</button>`:ho?`${hx?`<svg viewBox="0 0 24 24" aria-hidden="true">${HICON[hx[0]]}</svg>`:''}<div><b>${ho[1]}</b><span>${hx?hx[1].replace('，','，<br>'):'放假'}</span></div>${(!HIDE_FUTURE||sel<=todayS())?`<button class="fxBtn" type="button" data-fx="${sel}" aria-label="重播${ho[1]}動畫">▶ 重播</button>`:''}`:'';
+  if(ho&&!isBd)maybeHolFx(sel);
   {const q=$('quote');if(q.dataset.d!==sel){q.classList.remove('flip');q.dataset.d=sel}q.innerHTML=quoteHTML(sel)}
   const evs=onDay(sel),isT=sel===todayS();
   const tds=todoList().filter(t=>t.date===sel).sort((a,b)=>(a.done-b.done)||(a.time||'99').localeCompare(b.time||'99'));
@@ -1198,6 +1258,145 @@ function autoBday(){
   try{if(localStorage.getItem('cal.bday')===t)return;localStorage.setItem('cal.bday',t)}catch(e){}
   setTimeout(openBday,700);
 }
+
+/* 國定假日小動畫：當天（或之後第一次點開那天）自動播一次，之後可在假日卡片重播 */
+const FXKEY='cal.fx';
+const fxSeen=()=>{try{return JSON.parse(localStorage.getItem(FXKEY)||'[]')}catch(e){return []}};
+const fxId=s=>{const h=holOf(s);return h&&h[0]!=='補假'?h[0]+s.slice(0,4):s};
+const fxMark=s=>{try{const a=fxSeen(),k=fxId(s);if(!a.includes(k)){a.push(k);localStorage.setItem(FXKEY,JSON.stringify(a))}}catch(e){}};
+const fxSvg=(vb,body)=>`<svg viewBox="${vb}" aria-hidden="true">${body}</svg>`;
+const FXART={
+  lantern:()=>fxSvg('0 0 20 30','<path d="M10 0v4" stroke="#c8962a" stroke-width="1.2"/><rect x="6" y="3" width="8" height="3" rx="1" fill="#e0a526"/><ellipse cx="10" cy="14.5" rx="9" ry="9" fill="#d93a2b"/><path d="M10 6v17M5 8.5c-2 4-2 8 0 12M15 8.5c2 4 2 8 0 12" stroke="#b02a1e" stroke-width=".8" fill="none"/><rect x="6" y="22.5" width="8" height="3" rx="1" fill="#e0a526"/><path d="M8 26v4M10 26v4M12 26v4" stroke="#e0a526" stroke-width=".9"/>'),
+  envelope:()=>fxSvg('0 0 20 26','<rect x="1" y="1" width="18" height="24" rx="2.5" fill="#d93a2b"/><path d="M1 7l9 5 9-5" stroke="#b02a1e" stroke-width="1.2" fill="none"/><circle cx="10" cy="15" r="3.6" fill="#f2c14e"/>'),
+  coin:()=>fxSvg('0 0 20 20','<circle cx="10" cy="10" r="9" fill="#f2c14e" stroke="#c8962a" stroke-width="1.4"/><rect x="7.5" y="7.5" width="5" height="5" fill="none" stroke="#c8962a" stroke-width="1.4"/>'),
+  balloon:c=>fxSvg('0 0 24 44',`<ellipse cx="12" cy="11" rx="10" ry="11" fill="${c}"/><ellipse cx="8" cy="7" rx="2.5" ry="3.5" fill="#fff" opacity=".35"/><path d="M10.5 22h3l-1.5 2.5z" fill="${c}"/><path d="M12 24.5c-3 5 3 9 0 13s2 5 0 6.5" stroke="#8a97a0" stroke-width=".9" fill="none"/>`),
+  zongzi:()=>fxSvg('0 0 24 22','<path d="M12 1L23 21H1z" fill="#4f9a5c"/><path d="M12 1L17 21H7z" fill="#64b06f"/><path d="M5 13.5h14M3.2 17.5h17.6" stroke="#e8d9a8" stroke-width="1.3"/>'),
+  feather:()=>fxSvg('0 0 12 30','<path d="M6 29V3" stroke="#9fb3c2" stroke-width=".8"/><path d="M6 3C1 8 0 16 2 22l4 3 4-3c2-6 1-14-4-19z" fill="#fff" stroke="#cfdbe4" stroke-width=".6"/>'),
+  paper:()=>fxSvg('0 0 22 28','<rect x="1" y="1" width="20" height="26" rx="1.5" fill="#fff" stroke="#c9c2e3"/><path d="M5 8h12M5 12h12M5 16h12M5 20h8" stroke="#b6acd8" stroke-width="1.2"/>'),
+  petal:c=>fxSvg('0 0 12 16',`<path d="M6 0C11 4 12 10 6 16 0 10 1 4 6 0z" fill="${c}"/>`),
+  drop:()=>fxSvg('0 0 14 20','<path d="M7 0C10 6 13 9 13 13a6 6 0 0 1-12 0C1 9 4 6 7 0z" fill="#5aa9d6"/><ellipse cx="5" cy="13" rx="1.5" ry="2.5" fill="#fff" opacity=".5"/>'),
+  star:c=>fxSvg('0 0 20 20',`<path d="M10 0l2.2 7.8L20 10l-7.8 2.2L10 20l-2.2-7.8L0 10l7.8-2.2z" fill="${c}"/>`),
+  heart:c=>fxSvg('0 0 24 22',`<path d="M12 21S1 14.5 1 7.2A5.6 5.6 0 0 1 12 4.6a5.6 5.6 0 0 1 11 2.6C23 14.5 12 21 12 21z" fill="${c}"/>`),
+  skylantern:()=>fxSvg('0 0 24 32','<path d="M4 2h16l-3.5 24h-9z" fill="#f6c768"/><path d="M4 2h16l-3.5 24h-9z" fill="url(#slg)" opacity=".9"/><defs><linearGradient id="slg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset="1" stop-color="#f08a3c"/></linearGradient></defs><path d="M7.5 26h9" stroke="#b5652a" stroke-width="1.2"/><ellipse cx="12" cy="28.5" rx="2" ry="2.8" fill="#ffd36b"/>'),
+  exam:()=>fxSvg('0 0 24 30','<rect x="1" y="1" width="22" height="28" rx="1.5" fill="#fff" stroke="#c9c2e3"/><path d="M5 9h9M5 13h12M5 17h12M5 21h7" stroke="#c4bfd6" stroke-width="1.1"/><path d="M14 22l2.5 2.5L21 18" stroke="#d93a2b" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="7" r="4.3" fill="none" stroke="#d93a2b" stroke-width="1.2"/><text x="18" y="8.6" font-size="4.6" font-weight="800" text-anchor="middle" fill="#d93a2b" font-family="system-ui">100</text>'),
+  apple:()=>fxSvg('0 0 22 24','<path d="M11 6c-3-2-9-1-9 6 0 6 4 11 7 11 1 0 1.5-.6 2-.6s1 .6 2 .6c3 0 7-5 7-11 0-7-6-8-9-6z" fill="#e0453a"/><path d="M11 6c0-2 .5-3.5 2-5" stroke="#6b4a2b" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M12.5 3.5c2-1.5 4-1 5 0-1.5 1.6-3.5 1.6-5 0z" fill="#4f9a5c"/><ellipse cx="7" cy="11" rx="1.5" ry="2.6" fill="#fff" opacity=".35"/>'),
+  stamp:()=>`<div style="width:100%;height:100%;border:3px solid #d93a2b;border-radius:50%;display:grid;place-items:center;color:#d93a2b;font:900 22px/1 system-ui;background:rgba(255,255,255,.55)">優</div>`,
+  boat:()=>fxSvg('0 0 120 44','<path d="M6 26h96c6 0 10-3 12-8l3 2c-2 9-8 14-16 14H16C10 34 6 31 6 26z" fill="#d93a2b"/><path d="M14 30h88" stroke="#f2c14e" stroke-width="2" stroke-dasharray="6 4"/><path d="M110 19c3-6 8-7 9-3-2 0-3 1-4 3l-3 3z" fill="#2f7d5a"/><circle cx="114" cy="15.5" r="1.2" fill="#fff"/><path d="M6 26c-3-3-5-8-3-12 2 2 3 5 6 7z" fill="#2f7d5a"/><g fill="#2f4f66"><circle cx="28" cy="16" r="3"/><circle cx="44" cy="16" r="3"/><circle cx="60" cy="16" r="3"/><circle cx="76" cy="16" r="3"/><circle cx="92" cy="16" r="3"/></g><g stroke="#8a5a2b" stroke-width="1.6" stroke-linecap="round"><path d="M26 20l-8 14M42 20l-8 14M58 20l-8 14M74 20l-8 14M90 20l-8 14"/></g>'),
+  hangz:()=>fxSvg('0 0 24 60','<path d="M12 0v34" stroke="#c8a96a" stroke-width="1.2"/><path d="M12 33l10 20H2z" fill="#4f9a5c"/><path d="M12 33l5 20H7z" fill="#64b06f"/><path d="M5 45h14M3.6 49.5h16.8" stroke="#e8d9a8" stroke-width="1.4"/>'),
+  leaf:c=>fxSvg('0 0 24 24',`<path d="M12 23v-6M12 17l-6.2-2.2 1.6-2L4 9.7l3.6-.4L7 5.7l3.1 2L12 3.8l1.9 3.9 3.1-2-.6 3.6 3.6.4-3.4 3.1 1.6 2z" fill="${c}"/>`),
+  tangyuan:c=>fxSvg('0 0 20 20',`<circle cx="10" cy="10" r="8.5" fill="${c}"/><ellipse cx="7" cy="7" rx="2.4" ry="1.6" fill="#fff" opacity=".6"/>`),
+  bat:()=>fxSvg('0 0 40 20','<path d="M20 6c1.5 0 2.5 1 2.5 2.5C26 5 31 3 39 5c-4 1.5-5 4-4.5 7-2.5-1.5-5-1.5-7 .5-1-1.5-3-2-5 0L20 16l-2.5-3.5c-2-2-4-1.5-5 0-2-2-4.5-2-7-.5.5-3-.5-5.5-4.5-7 8-2 13 0 16.5 3.5C17.5 7 18.5 6 20 6z" fill="#6a5896"/><circle cx="18.6" cy="9" r=".8" fill="#ffd36b"/><circle cx="21.4" cy="9" r=".8" fill="#ffd36b"/>'),
+  ghost:()=>fxSvg('0 0 24 30','<path d="M12 1C6 1 3 5.5 3 11v17l3-2.5 3 2.5 3-2.5 3 2.5 3-2.5 3 2.5V11c0-5.5-3-10-9-10z" fill="#fff" opacity=".92"/><circle cx="9" cy="11" r="1.5" fill="#2a1f3d"/><circle cx="15" cy="11" r="1.5" fill="#2a1f3d"/><ellipse cx="12" cy="15.5" rx="1.6" ry="2" fill="#2a1f3d"/><ellipse cx="6.8" cy="13.8" rx="1.3" ry=".8" fill="#f4a6c0"/><ellipse cx="17.2" cy="13.8" rx="1.3" ry=".8" fill="#f4a6c0"/>'),
+  candy:c=>fxSvg('0 0 30 14',`<path d="M8 7L1 2v10zM22 7l7-5v10z" fill="${c}" opacity=".8"/><circle cx="15" cy="7" r="6.5" fill="${c}"/><path d="M11 3.5c3 2 5 5 8 7" stroke="#fff" stroke-width="1.6" opacity=".6" fill="none"/>`),
+  bird:()=>fxSvg('0 0 24 24',`<g fill="none" stroke="#6f97b6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${HICON.dove}</g>`),
+};
+const FX={
+  tree:{c:'#2f7d5a',p:[['bstar',1],['snow',70],['twinkle',14,['#f2c14e','#fff3c4']]]},
+  star:{c:'#f2c14e',dark:1,p:[['twinkle',45,['#f2c14e','#fff3c4','#ffffff']],['shoot',4]]},
+  fire:{c:'#ffb35c',dark:1,p:[['firework',14]]},
+  lantern:{c:'#d93a2b',p:[['lantern',16]]},
+  hotpot:{c:'#d93a2b',p:[['steam',16],['cracker',16]]},
+  redenv:{c:'#d93a2b',p:[['envelope',22],['coin',26]]},
+  beach:{c:'#2a8bb0',p:[['wave',1],['bubble',22],['zz',7]]},
+  dove:{c:'#6f97b6',p:[['feather',22],['bird',4]]},
+  balloon:{c:'#e39b00',p:[['balloon',20]]},
+  flower:{c:'#5f8f6f',p:[['rain',80],['petal',16,['#f4b6c2','#ffffff','#f7d6de']]]},
+  pipette:{c:'#2a8bb0',p:[['drop',36],['conf',60]]},
+  zongzi:{c:'#3f8f5a',p:[['hangz',5],['wave',1],['boat',2]]},
+  mooncake:{c:'#f2c14e',dark:1,p:[['moon',1],['twinkle',30,['#fff3c4','#ffffff']],['osman',46]]},
+  book:{c:'#8a73c4',p:[['exam',16],['apple',10],['stamp',4]]},
+  heart:{c:'#e0457b',p:[['hearts',26,['#e0457b','#f4a6c0','#ff6b8a','#ffffff']]]},
+  skylantern:{c:'#f2a64e',dark:1,p:[['twinkle',30,['#fff3c4','#ffffff']],['skylantern',14]]},
+  sprout:{c:'#4f9a5c',p:[['petal',22,['#f4b6c2','#ffffff','#bfe3a6']],['mote',16]]},
+  cross:{c:'#c99a2e',p:[['ray',1],['petal',20,['#ffffff','#fff3c4','#f7f0dc']],['mote',26]]},
+  carnation:{c:'#d6336c',p:[['petal',26,['#e0457b','#f4a6c0','#ffffff']],['hearts',10,['#f4a6c0','#e0457b']]]},
+  sun:{c:'#e39b00',p:[['sunball',1],['mote',40]]},
+  qixi:{c:'#c9b8ff',dark:1,p:[['milky',1],['twinkle',50,['#ffffff','#e0d6ff','#fff3c4']],['magpie',6]]},
+  maple:{c:'#c8642b',p:[['leaves',26,['#d9622b','#e8a23a','#b8432a','#f0c05a']]]},
+  chrys:{c:'#d9a21b',p:[['petal',30,['#f2c14e','#f7d77c','#ffffff']]]},
+  wheat:{c:'#b8742a',p:[['leaves',20,['#d9822b','#e8a23a','#b8642a']],['mote',20]]},
+  pumpkin:{c:'#f08a24',dark:1,p:[['moon',1],['bats',7],['ghosts',6],['candy',22,['#f08a24','#9b6bd6','#7be0a0','#ff6b8a','#f2c14e']]]},
+  tangyuan:{c:'#d65a7a',p:[['steam',14],['tangyuan',24,['#ffffff','#f7c6d2','#ffe9ef']],['snow',24]]},
+  sunrise:{c:'#e39b00',p:[['ray',1],['mote',34]]},
+};
+const FXCONF=['#d93a2b','#e39b00','#2a8bb0','#8a73c4','#4f9a5c','#f4b6c2'];
+const rnd=(a,b)=>a+Math.random()*(b-a);
+function fxP(box,css,html=''){const i=document.createElement('i');i.className='fxp';i.style.cssText=css;i.innerHTML=html;box.appendChild(i);return i}
+function fxBurst(box,x,y,delay,cols,n=16,dist=[60,110],sz=5){
+  for(let k=0;k<n;k++){const c=pick(cols);fxP(box,`left:${x}%;top:${y}%;width:${sz}px;height:${sz}px;border-radius:50%;background:${c};box-shadow:0 0 6px ${c};--a:${Math.round(360/n*k+rnd(-8,8))}deg;--d:${Math.round(rnd(dist[0],dist[1]))}px;animation:fxShard ${rnd(1.4,1.9).toFixed(2)}s cubic-bezier(.15,.7,.3,1) ${delay}s both`)}
+}
+function fxSpawn(box,kind,n,cols){
+  const fall=(w,h,html,dur,extra='')=>{for(let k=0;k<n;k++)fxP(box,`left:${rnd(-4,100)}%;top:0;width:${w}px;height:${h}px;--x:${Math.round(rnd(-80,80))}px;--r:${Math.round(rnd(-540,540))}deg;animation:fxFall ${rnd(dur[0],dur[1]).toFixed(2)}s linear ${rnd(0,2.4).toFixed(2)}s both;${extra}`,typeof html==='function'?html(k):html)};
+  const rise=(w,h,html,dur,extra='',r=0)=>{for(let k=0;k<n;k++)fxP(box,`left:${rnd(0,96)}%;bottom:-60px;width:${w}px;height:${h}px;--x:${Math.round(rnd(-60,60))}px;--r:${Math.round(rnd(-r,r))}deg;animation:fxRise ${rnd(dur[0],dur[1]).toFixed(2)}s ease-in ${rnd(0,2.2).toFixed(2)}s both;${extra}`,typeof html==='function'?html(k):html)};
+  switch(kind){
+    case 'snow':for(let k=0;k<n;k++){const z=rnd(4,10);fxP(box,`left:${rnd(-4,100)}%;top:0;width:${z}px;height:${z}px;border-radius:50%;background:#fff;box-shadow:0 0 4px #b9d3e3;--x:${Math.round(rnd(-70,70))}px;--r:0deg;animation:fxFall ${rnd(3.6,6).toFixed(2)}s linear ${rnd(0,2.5).toFixed(2)}s both`)}break;
+    case 'twinkle':for(let k=0;k<n;k++){const z=rnd(8,18);fxP(box,`left:${rnd(2,96)}%;top:${rnd(2,92)}%;width:${z}px;height:${z}px;animation:fxTw ${rnd(1.2,2.2).toFixed(2)}s ease-in-out ${rnd(0,3).toFixed(2)}s 2 both`,FXART.star(pick(cols)))}break;
+    case 'shoot':for(let k=0;k<n;k++)fxP(box,`right:${rnd(-10,20)}%;top:${rnd(0,30)}%;width:120px;height:2px;border-radius:2px;background:linear-gradient(90deg,#fff,transparent);animation:fxShoot 1.6s ease-out ${(0.6+k*1.1).toFixed(2)}s both`);break;
+    case 'firework':{const cs=[['#ff6b5b','#ffd36b'],['#6bc4ff','#ffffff'],['#ffd36b','#ff9f43'],['#c39bff','#ff8fc8'],['#7be0a0','#ffffff']];
+      for(let k=0;k<n;k++)fxBurst(box,rnd(10,90),rnd(6,36),(0.15+k*0.34).toFixed(2),pick(cs),22,[70,140],7);break}
+    case 'cracker':for(let k=0;k<n;k++)fxBurst(box,rnd(8,92),rnd(58,94),(0.2+k*0.28).toFixed(2),['#ffd36b','#ff6b5b','#ffffff'],12,[26,60],5);break;
+    case 'lantern':rise(30,45,FXART.lantern,[5,7],'filter:drop-shadow(0 0 10px rgba(255,170,60,.7))',10);break;
+    case 'steam':rise(46,46,'',[3,4.5],'border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.75),rgba(255,255,255,0) 70%)');break;
+    case 'envelope':fall(24,31,FXART.envelope,[3,5]);break;
+    case 'coin':fall(16,16,FXART.coin,[2.6,4.2]);break;
+    case 'balloon':rise(34,62,()=>FXART.balloon(pick(FXCONF)),[4.5,6.5],'',8);break;
+    case 'bubble':rise(18,18,'',[3.5,5.5],'border-radius:50%;border:1.5px solid rgba(42,139,176,.55);background:rgba(255,255,255,.35)');break;
+    case 'zz':for(let k=0;k<n;k++)fxP(box,`left:${rnd(10,85)}%;bottom:-40px;font:800 ${Math.round(rnd(18,30))}px/1 system-ui;color:#2a8bb0;opacity:.8;--x:${Math.round(rnd(-30,30))}px;--r:${Math.round(rnd(-20,20))}deg;animation:fxRise ${rnd(4,6).toFixed(2)}s ease-out ${rnd(0,2.5).toFixed(2)}s both`,'Z');break;
+    case 'wave':fxP(box,`left:0;bottom:0;width:200%;height:70px;animation:fxWave 4s linear infinite`,fxSvg('0 0 800 70','<path d="M0 30Q50 10 100 30T200 30T300 30T400 30T500 30T600 30T700 30T800 30V70H0z" fill="#5aa9d6" opacity=".35"/><path d="M0 42Q50 24 100 42T200 42T300 42T400 42T500 42T600 42T700 42T800 42V70H0z" fill="#2a8bb0" opacity=".3"/>')).querySelector('svg').setAttribute('preserveAspectRatio','none');break;
+    case 'feather':fall(14,34,FXART.feather,[4.5,6.5]);break;
+    case 'bird':for(let k=0;k<n;k++)fxP(box,`left:0;top:${rnd(8,40)}%;width:${Math.round(rnd(30,44))}px;height:${Math.round(rnd(30,44))}px;animation:fxFly ${rnd(4,5.5).toFixed(2)}s ease-in-out ${(k*0.7).toFixed(2)}s both`,FXART.bird());break;
+    case 'rain':for(let k=0;k<n;k++)fxP(box,`left:${rnd(-5,105)}%;top:0;width:1.5px;height:${Math.round(rnd(14,24))}px;background:linear-gradient(transparent,rgba(90,140,170,.7));--x:-30px;--r:0deg;animation:fxFall ${rnd(.9,1.4).toFixed(2)}s linear ${rnd(0,3.6).toFixed(2)}s both`);break;
+    case 'petal':fall(12,16,()=>FXART.petal(pick(cols)),[4,6]);break;
+    case 'drop':fall(14,20,FXART.drop,[2.4,3.8]);break;
+    case 'conf':for(let k=0;k<n;k++)fxP(box,`left:${rnd(-4,100)}%;top:0;width:8px;height:12px;border-radius:2px;background:${pick(FXCONF)};--x:${Math.round(rnd(-100,100))}px;--r:${Math.round(rnd(-720,720))}deg;animation:fxFall ${rnd(2.4,4).toFixed(2)}s linear ${rnd(.8,2.6).toFixed(2)}s both`);break;
+    case 'zongzi':fall(26,24,FXART.zongzi,[3,4.6]);break;
+    case 'ripple':for(let k=0;k<n;k++)fxP(box,`left:${rnd(5,90)}%;bottom:${rnd(4,40)}px;width:60px;height:18px;border-radius:50%;border:2px solid rgba(255,255,255,.75);animation:fxRipple 1.6s ease-out ${rnd(.4,4).toFixed(2)}s both`);break;
+    case 'moon':fxP(box,`right:8%;top:7%;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 40% 38%,#fff7d6,#f6dc8c 60%,#e9c46a);box-shadow:0 0 60px 20px rgba(246,220,140,.55);animation:fxGlow 1.4s ease-out both`);break;
+    case 'osman':for(let k=0;k<n;k++){const z=rnd(3,6);fxP(box,`left:${rnd(-4,100)}%;top:0;width:${z}px;height:${z}px;border-radius:50%;background:#f2b134;--x:${Math.round(rnd(-60,60))}px;--r:0deg;animation:fxFall ${rnd(3.6,6).toFixed(2)}s linear ${rnd(0,2.5).toFixed(2)}s both`)}break;
+    case 'paper':fall(22,28,FXART.paper,[3.6,5.6]);break;
+    case 'bats':for(let k=0;k<n;k++)fxP(box,`left:0;top:${rnd(6,42)}%;width:${Math.round(rnd(38,56))}px;height:${Math.round(rnd(19,28))}px;animation:fxFly ${rnd(3.6,5).toFixed(2)}s ease-in-out ${(k*0.5).toFixed(2)}s both`,FXART.bat());break;
+    case 'ghosts':rise(36,45,FXART.ghost,[5,7],'opacity:.9',14);break;
+    case 'candy':fall(30,14,()=>FXART.candy(pick(cols)),[2.8,4.4]);break;
+    case 'exam':fall(26,32,FXART.exam,[3.8,5.8]);break;
+    case 'apple':fall(22,24,FXART.apple,[2.8,4.2]);break;
+    case 'stamp':for(let k=0;k<n;k++)fxP(box,`left:${[12,70,18,66][k%4]}%;top:${[14,20,70,74][k%4]}%;width:54px;height:54px;animation:fxStamp 2.4s ease-out ${(0.6+k*0.9).toFixed(2)}s both`,FXART.stamp());break;
+    case 'hearts':rise(26,24,()=>FXART.heart(pick(cols)),[4,6],'',25);break;
+    case 'skylantern':rise(34,46,FXART.skylantern,[6,8.5],'filter:drop-shadow(0 0 12px rgba(255,190,90,.8))',8);break;
+    case 'leaves':fall(26,26,()=>FXART.leaf(pick(cols)),[4,6.2]);break;
+    case 'tangyuan':fall(18,18,()=>FXART.tangyuan(pick(cols)),[2.8,4.4]);break;
+    case 'bstar':fxP(box,`left:50%;top:5%;width:110px;height:110px;margin-left:-55px;filter:drop-shadow(0 0 18px rgba(255,210,100,.95));animation:fxPulse 1.6s ease-out both`,FXART.star('#f6c94e'));break;
+    case 'sunball':fxP(box,`right:6%;top:6%;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,#fff6c9,#ffd35c 55%,#f6a623);box-shadow:0 0 80px 30px rgba(255,200,80,.55);animation:fxGlow 1.4s ease-out both`);break;
+    case 'milky':fxP(box,`left:-30%;top:10%;width:160%;height:140px;transform:rotate(-24deg);background:radial-gradient(ellipse at center,rgba(220,210,255,.35),rgba(220,210,255,0) 70%);filter:blur(6px);animation:fxGlow 2s ease-out both`);break;
+    case 'magpie':for(let k=0;k<n;k++)fxP(box,`left:0;top:${rnd(18,40)}%;width:${Math.round(rnd(26,36))}px;height:${Math.round(rnd(26,36))}px;animation:fxFly ${rnd(4.5,6).toFixed(2)}s ease-in-out ${(k*0.45).toFixed(2)}s both`,fxSvg('0 0 24 24',`<g fill="none" stroke="#e9e4ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${HICON.dove}</g>`));break;
+    case 'boat':for(let k=0;k<n;k++){const i=fxP(box,`left:0;bottom:${[20,44][k%2]}px;width:190px;height:70px;animation:fxBoat ${[5.2,6.4][k%2]}s linear ${[0.2,1.4][k%2]}s both`,'');i.innerHTML=`<div style="width:100%;height:100%;animation:fxBob .9s ease-in-out infinite">${FXART.boat()}</div>`}break;
+    case 'hangz':for(let k=0;k<n;k++)fxP(box,`left:${8+k*(84/(n-1))-4}%;top:-6px;width:36px;height:${Math.round(rnd(95,140))}px;transform-origin:50% 0;animation:fxSwing ${rnd(1.4,1.9).toFixed(2)}s ease-in-out ${(-rnd(0,1.5)).toFixed(2)}s infinite alternate`,FXART.hangz().replace('viewBox="0 0 24 60"','viewBox="0 0 24 60" preserveAspectRatio="xMidYMax meet"'));break;
+    case 'ray':fxP(box,`left:50%;bottom:-60vmax;width:120vmax;height:120vmax;margin-left:-60vmax;border-radius:50%;background:repeating-conic-gradient(rgba(255,200,90,.28) 0 6deg,transparent 6deg 18deg);animation:fxSpin 6s ease-out both`);break;
+    case 'mote':for(let k=0;k<n;k++){const z=rnd(3,7);fxP(box,`left:${rnd(0,98)}%;bottom:-20px;width:${z}px;height:${z}px;border-radius:50%;background:#ffc95a;box-shadow:0 0 6px #ffc95a;--x:${Math.round(rnd(-40,40))}px;--r:0deg;animation:fxRise ${rnd(4,6).toFixed(2)}s ease-out ${rnd(0,2.5).toFixed(2)}s both`)}break;
+  }
+}
+let fxTimer=0;
+function playHolFx(s){
+  const ho=holOf(s);if(!ho)return;
+  const hx=HX[s]||['fire',''],f=FX[hx[0]]||FX.fire,el=$('holFx');
+  clearTimeout(fxTimer);el.classList.remove('out');
+  el.style.setProperty('--fx',f.c);el.classList.toggle('dark',!!f.dark);
+  el.innerHTML=`<div class="fxl" aria-hidden="true"></div><div class="fxc"><svg viewBox="0 0 24 24" aria-hidden="true">${HICON[hx[0]]||''}</svg><b>${esc(ho[1])}</b><span>${esc(hx[1]||'放假').replace('，','，<br>')}</span>${FXVERSE[s]?`<em>${esc(FXVERSE[s])}</em>`:''}<small>點一下關閉</small></div>`;
+  el.hidden=false;
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const box=el.firstElementChild;for(const[k,n,cols]of f.p)fxSpawn(box,k,n,cols)}
+  fxTimer=setTimeout(closeHolFx,6500);
+}
+function closeHolFx(){const el=$('holFx');if(el.hidden)return;clearTimeout(fxTimer);el.classList.add('out');fxTimer=setTimeout(()=>{el.hidden=true;el.innerHTML='';el.classList.remove('out')},450)}
+$('holFx').addEventListener('click',closeHolFx);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeHolFx()});
+function maybeHolFx(s){
+  if(!holOf(s)||(HIDE_FUTURE&&s>todayS())||s===RENEW_DAY||fxSeen().includes(fxId(s)))return;
+  setTimeout(()=>{
+    if(sel!==s||!$('holFx').hidden)return;
+    if(['letter','tour','renew','bday','thVeil'].some(id=>$(id)&&!$(id).hidden))return;
+    fxMark(s);playHolFx(s);
+  },650);
+}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-fx]');if(b){ev.stopPropagation();playHolFx(b.dataset.fx)}});
 
 /* 帳號同步 */
 const setSync=t=>$('sync').textContent=t;
